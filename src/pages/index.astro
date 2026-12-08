@@ -1,11 +1,26 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import "../styles/global.css";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Member from "../components/Member.astro";
+import Gallery from "../components/Gallery.astro";
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<html lang="id">
+    <head>
+        <meta charset="utf-8" />
+        <title>1F — Informatikacaww</title>
+        <meta name="viewport" content="width=device-width" />
+        <link rel="stylesheet" href="../styles/global.css" />
+    </head>
+    <body class="bg-[#090909] antialiased">
+        <Hero />
+        <About />
+        <Member />
+        <Gallery />
+        <footer class="border-t border-white/10 bg-black px-6 py-8 text-center font-mono text-xs uppercase tracking-widest text-zinc-500">
+            1F — INFORMATIKACAWW © 2026
+        </footer>
+    </body>
+</html>
