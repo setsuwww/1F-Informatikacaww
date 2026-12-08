@@ -1,0 +1,56 @@
+---
+// src/components/IdentityCard.astro
+interface Props {
+    name: string;
+    nim: string;
+    ig: string; // tanpa @
+    img: string;
+    artist: string;
+    song: string;
+    href?: string;
+}
+
+const { name, nim, ig, img, artist, song, href = "#" } = Astro.props;
+---
+
+<article class="group relative flex flex-col border-2 border-white/10 bg-black p-4 transition duration-300 hover:border-neon-green hover:shadow-glow-green">
+    <div class="flex items-start gap-3">
+        <img
+            src={img}
+            alt={name}
+            class="h-14 w-14 shrink-0 border-2 border-neon-green object-cover grayscale transition group-hover:grayscale-0"
+            loading="lazy"
+        />
+        <div class="min-w-0 flex-1">
+            <p class="truncate font-black uppercase tracking-tight text-white">
+                {name}
+            </p>
+            <p class="font-mono text-xs text-zinc-500">{nim}</p>
+            <a
+                href={`https://instagram.com/${ig}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-1 inline-block font-mono text-sm text-neon-sky transition hover:underline"
+            >
+                @{ig}
+            </a>
+        </div>
+    </div>
+
+    <div class="mt-4 space-y-2 border-t border-white/10 pt-3 font-mono text-xs">
+        <p class="text-zinc-500">
+            Artist · <span class="text-neon-violet">{artist}</span>
+        </p>
+        <p class="text-zinc-500">
+            Track · <span class="text-neon-yellow">{song}</span>
+        </p>
+    </div>
+
+    <a
+        href={href}
+        class="mt-4 inline-flex items-center justify-center gap-2 border-2 border-neon-green bg-transparent px-4 py-2 font-black uppercase tracking-widest text-neon-green transition hover:bg-neon-green hover:text-black hover:shadow-glow-green"
+    >
+        Read more
+        <span aria-hidden="true">→</span>
+    </a>
+</article>

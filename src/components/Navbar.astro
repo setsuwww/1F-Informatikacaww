@@ -1,0 +1,83 @@
+---
+// src/components/Navbar.astro
+const links = [
+    { href: "/", label: "Home" },
+    { href: "/#about", label: "About" },
+    { href: "/#crew", label: "Crew" },
+    { href: "/gallery", label: "Gallery" },
+    { href: "/#frequencies", label: "Freq" },
+];
+---
+
+<header class="fixed top-0 left-0 z-50 w-full border-b border-white/10 bg-void/80 backdrop-blur-md">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <!-- brand -->
+        <a href="/" class="group flex items-center gap-2">
+            <span class="flex h-9 w-9 items-center justify-center border-2 border-neon-green bg-neon-green font-black text-black transition group-hover:shadow-glow-green">
+                1F
+            </span>
+            <span class="hidden font-black uppercase tracking-tighter text-white sm:block">
+                Informatika<span class="text-neon-green">caww</span>
+            </span>
+        </a>
+
+        <!-- desktop links -->
+        <ul class="hidden items-center gap-1 md:flex">
+            {links.map((l) => (
+                <li>
+                    <a
+                        href={l.href}
+                        class="px-3 py-2 font-mono text-xs uppercase tracking-widest text-zinc-400 transition hover:text-neon-green"
+                    >
+                        {l.label}
+                    </a>
+                </li>
+            ))}
+        </ul>
+
+        <!-- CTA -->
+        <a
+            href="/#crew"
+            class="hidden border-2 border-neon-green bg-neon-green px-4 py-2 font-black uppercase tracking-widest text-black transition hover:bg-transparent hover:text-neon-green hover:shadow-glow-green sm:inline-flex"
+        >
+            The Crew
+        </a>
+
+        <!-- mobile toggle -->
+        <button
+            id="nav-toggle"
+            type="button"
+            class="inline-flex h-10 w-10 items-center justify-center border border-white/20 text-neon-green md:hidden"
+            aria-label="Menu"
+        >
+            <span class="font-black">≡</span>
+        </button>
+    </nav>
+
+    <!-- mobile panel -->
+    <div
+        id="nav-panel"
+        class="hidden border-t border-white/10 bg-void px-4 py-4 md:hidden"
+    >
+        <ul class="flex flex-col gap-1">
+            {links.map((l) => (
+                <li>
+                    <a
+                        href={l.href}
+                        class="block px-2 py-3 font-mono text-sm uppercase tracking-widest text-zinc-300 hover:text-neon-green"
+                    >
+                        {l.label}
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </div>
+</header>
+
+<script>
+    const toggle = document.getElementById("nav-toggle");
+    const panel = document.getElementById("nav-panel");
+    toggle?.addEventListener("click", () => {
+        panel?.classList.toggle("hidden");
+    });
+</script>

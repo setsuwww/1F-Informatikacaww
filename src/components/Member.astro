@@ -1,0 +1,21 @@
+---
+import IdentityCard from "./IdentityCard.astro";
+
+const members = [
+    {
+        name: "Nama Lengkap",
+        nim: "1234567890",
+        ig: "username_ig",
+        img: "/members/a.jpg",
+        artist: "Artist Favorit",
+        song: "Lagu Favorit",
+        href: "/members/nama",
+    },
+];
+---
+
+<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {members.map((m) => (
+        <IdentityCard {...m} />
+    ))}
+</div>

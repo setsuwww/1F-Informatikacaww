@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* ===== Design tokens 1F ===== */
+@theme {
+  /* colors */
+  --color-void: #090909;
+  --color-neon-green: #c8ff00;
+  --color-neon-yellow: #eab308;
+  --color-neon-rose: #fb7185;
+  --color-neon-sky: #38bdf8;
+  --color-neon-violet: #a855f7;
+
+  /* shadows / glow */
+  --shadow-glow-green: 0 0 20px rgba(200, 255, 0, 0.45), 0 0 40px rgba(200, 255, 0, 0.2);
+  --shadow-glow-yellow: 0 0 20px rgba(234, 179, 8, 0.45), 0 0 40px rgba(234, 179, 8, 0.2);
+  --shadow-glow-rose: 0 0 20px rgba(251, 113, 133, 0.45), 0 0 40px rgba(251, 113, 133, 0.2);
+  --shadow-glow-sky: 0 0 20px rgba(56, 189, 248, 0.45), 0 0 40px rgba(56, 189, 248, 0.2);
+  --shadow-glow-violet: 0 0 20px rgba(168, 85, 247, 0.45), 0 0 40px rgba(168, 85, 247, 0.2);
+
+  /* optional font */
+  --font-display: "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ===== Neon text utilities (glow di huruf) ===== */
+@utility text-neon-green {
+  color: var(--color-neon-green);
+  text-shadow:
+    0 0 12px rgba(200, 255, 0, 0.55),
+    0 0 28px rgba(200, 255, 0, 0.25);
+}
+
+@utility text-neon-yellow {
+  color: var(--color-neon-yellow);
+  text-shadow:
+    0 0 12px rgba(234, 179, 8, 0.55),
+    0 0 28px rgba(234, 179, 8, 0.25);
+}
+
+@utility text-neon-rose {
+  color: var(--color-neon-rose);
+  text-shadow:
+    0 0 12px rgba(251, 113, 133, 0.55),
+    0 0 28px rgba(251, 113, 133, 0.25);
+}
+
+@utility text-neon-sky {
+  color: var(--color-neon-sky);
+  text-shadow:
+    0 0 12px rgba(56, 189, 248, 0.55),
+    0 0 28px rgba(56, 189, 248, 0.25);
+}
+
+@utility text-neon-violet {
+  color: var(--color-neon-violet);
+  text-shadow:
+    0 0 12px rgba(168, 85, 247, 0.55),
+    0 0 28px rgba(168, 85, 247, 0.25);
+}
+
+/* optional: border neon */
+@utility border-neon-green {
+  border-color: var(--color-neon-green);
+  box-shadow: 0 0 16px rgba(200, 255, 0, 0.25);
+}

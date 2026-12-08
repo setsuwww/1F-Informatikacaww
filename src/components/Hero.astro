@@ -1,0 +1,93 @@
+---
+// Hero.astro
+---
+
+<section class="hero relative min-h-screen flex flex-col justify-center overflow-hidden bg-[#090909] text-white">
+    <!-- noise overlay -->
+    <div
+        class="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay"
+        style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');"
+    ></div>
+
+    <!-- graffiti / sticker accents -->
+    <span class="absolute top-16 left-6 rotate-[-8deg] border-2 border-[#c8ff00] bg-[#c8ff00] px-3 py-1 text-xs font-black uppercase tracking-widest text-black shadow-[4px_4px_0_#a855f7]">
+        CLASS 1F
+    </span>
+    <span class="absolute top-24 right-8 rotate-[6deg] border-2 border-[#a855f7] bg-transparent px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#eab308]">
+        NOT A BOT
+    </span>
+
+    <div class="relative z-10 mx-auto max-w-6xl px-6 py-24">
+        <p class="mb-4 font-mono text-sm uppercase tracking-[0.35em] text-[#c8ff00]">
+            Welcome to the Block
+        </p>
+
+        <h1 class="hero-title max-w-4xl text-5xl font-black uppercase leading-[0.9] tracking-tighter sm:text-7xl md:text-8xl lg:text-9xl">
+            <span class="block text-white">This is not</span>
+            <span class="block text-white">just a class.</span>
+            <span class="block mt-2 text-[#c8ff00] drop-shadow-[0_0_20px_rgba(200,255,0,0.45)]">
+                This is 1F.
+            </span>
+        </h1>
+
+        <p
+            class="mt-8 font-black text-3xl tracking-tighter text-transparent sm:text-5xl"
+            style="
+         -webkit-text-stroke: 1.5px #c8ff00;
+         text-shadow: 0 0 24px rgba(200,255,0,0.35), 0 0 48px rgba(168,85,247,0.25);
+       "
+        >
+            INFORMATIKACAWW
+        </p>
+
+        <p class="mt-4 max-w-md font-mono text-sm text-zinc-400">
+            Angkatan · Informatika · Frequency: chaotic good
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+            <a
+                href="#crew"
+                class="group relative inline-flex items-center gap-2 overflow-hidden border-2 border-[#c8ff00] bg-[#c8ff00] px-8 py-4 font-black uppercase tracking-widest text-black transition hover:bg-transparent hover:text-[#c8ff00]"
+            >
+                <span class="relative z-10">Explore the Crew</span>
+                <span class="relative z-10 transition group-hover:translate-x-1">
+                    →
+                </span>
+            </a>
+            <span class="font-mono text-xs uppercase tracking-widest text-[#a855f7]">
+                scroll to unlock
+            </span>
+        </div>
+    </div>
+
+    <!-- marquee -->
+    <div class="absolute bottom-0 left-0 w-full overflow-hidden border-t border-[#c8ff00]/30 bg-black/60 py-3">
+        <div class="marquee flex whitespace-nowrap font-black uppercase tracking-widest text-[#c8ff00]">
+            <span class="mx-8">1F — INFORMATIKACAWW</span>
+            <span class="mx-8 text-[#a855f7]">DIFFERENT MINDS</span>
+            <span class="mx-8 text-[#eab308]">ONE FREQUENCY</span>
+            <span class="mx-8">CHAOS · CODE · CREW</span>
+            <span class="mx-8">1F — INFORMATIKACAWW</span>
+            <span class="mx-8 text-[#a855f7]">DIFFERENT MINDS</span>
+            <span class="mx-8 text-[#eab308]">ONE FREQUENCY</span>
+            <span class="mx-8">CHAOS · CODE · CREW</span>
+        </div>
+    </div>
+</section>
+
+<style>
+    .marquee {
+        animation: marquee 28s linear infinite;
+    }
+    @keyframes marquee {
+        from {
+            transform: translateX(0);
+        }
+        to {
+            transform: translateX(-50%);
+        }
+    }
+    .hero-title {
+        font-stretch: condensed;
+    }
+</style>
