@@ -8,12 +8,13 @@ interface Props {
     artist: string;
     song: string;
     href?: string;
+    quote?: string;
 }
 
-const { name, nim, ig, img, artist, song, href = "#" } = Astro.props;
+const { name, nim, ig, img, artist, song, href = "#", quote } = Astro.props;
 ---
 
-<article class="group relative flex flex-col border-2 border-white/10 bg-black p-4 transition duration-300 hover:border-neon-green hover:shadow-glow-green">
+<article class="group relative flex flex-col border-2 border-white/10 bg-black p-4 transition duration-300">
     <div class="flex items-start gap-3">
         <img
             src={img}
@@ -25,12 +26,12 @@ const { name, nim, ig, img, artist, song, href = "#" } = Astro.props;
             <p class="truncate font-black uppercase tracking-tight text-white">
                 {name}
             </p>
-            <p class="font-mono text-xs text-zinc-500">{nim}</p>
+            <p class="text-xs text-zinc-500">{nim}</p>
             <a
                 href={`https://instagram.com/${ig}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="mt-1 inline-block font-mono text-sm text-neon-sky transition hover:underline"
+                class="mt-1 inline-block text-sm text-neon-sky transition hover:underline"
             >
                 @{ig}
             </a>
@@ -46,11 +47,5 @@ const { name, nim, ig, img, artist, song, href = "#" } = Astro.props;
         </p>
     </div>
 
-    <a
-        href={href}
-        class="mt-4 inline-flex items-center justify-center gap-2 border-2 border-neon-green bg-transparent px-4 py-2 font-black uppercase tracking-widest text-neon-green transition hover:bg-neon-green hover:text-black hover:shadow-glow-green"
-    >
-        Read more
-        <span aria-hidden="true">→</span>
-    </a>
+    <p class="max-w-xs text-sm mt-4 text-zinc-400">{quote}</p>
 </article>

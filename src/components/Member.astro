@@ -1,21 +1,247 @@
 ---
+// src/components/Member.astro
 import IdentityCard from "./IdentityCard.astro";
 
 const members = [
     {
-        name: "Nama Lengkap",
+        name: "Katir - Rifqi Ibrahim",
         nim: "1234567890",
-        ig: "username_ig",
+        ig: "kattiirrxml",
         img: "/members/a.jpg",
-        artist: "Artist Favorit",
-        song: "Lagu Favorit",
-        href: "/members/nama",
+        artist: "Avenged Sevenfold",
+        song: "Custer - Slipknot",
+        quote: "Jika tidak bisa menjadi orang baik, maka jangan menjadi orang jahat.",
+    },
+    {
+        name: "Amba",
+        nim: "1234567890",
+        ig: "ambatataya",
+        img: "/members/a.jpg",
+        artist: "Oasis",
+        song: "Stand By Me - Oasis",
+        quote: "If you leave me will you take me with you, I'am tired talkin on my phone.",
+    },
+    {
+        name: "Amba",
+        nim: "1234567890",
+        ig: "ambatataya",
+        img: "/members/a.jpg",
+        artist: "Oasis",
+        song: "Stand By Me - Oasis",
+        quote: "If you leave me will you take me with you, I'am tired talkin on my phone.",
+    },
+    {
+        name: "Amba",
+        nim: "1234567890",
+        ig: "ambatataya",
+        img: "/members/a.jpg",
+        artist: "Oasis",
+        song: "Stand By Me - Oasis",
+        quote: "If you leave me will you take me with you, I'am tired talkin on my phone.",
+    },
+    {
+        name: "Amba",
+        nim: "1234567890",
+        ig: "ambatataya",
+        img: "/members/a.jpg",
+        artist: "Oasis",
+        song: "Stand By Me - Oasis",
+        quote: "If you leave me will you take me with you, I'am tired talkin on my phone.",
+    },
+    {
+        name: "Amba",
+        nim: "1234567890",
+        ig: "ambatataya",
+        img: "/members/a.jpg",
+        artist: "Oasis",
+        song: "Stand By Me - Oasis",
+        quote: "If you leave me will you take me with you, I'am tired talkin on my phone.",
     },
 ];
+
+// 6 kiri + 6 tengah + 6 kanan (loop visual)
+const track = [...members, ...members, ...members];
 ---
 
-<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    {members.map((m) => (
-        <IdentityCard {...m} />
-    ))}
-</div>
+<section
+    id="crew"
+    class="relative overflow-hidden bg-void px-4 py-24 text-white sm:px-6"
+>
+    <div class="pointer-events-none absolute -left-24 top-20 h-72 w-72 rounded-full bg-neon-violet/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute -right-20 bottom-10 h-64 w-64 rounded-full bg-neon-green/10 blur-3xl"></div>
+
+    <div class="relative z-10 mx-auto max-w-6xl">
+        <!-- header (tetap) -->
+        <div class="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div class="max-w-2xl">
+                <div class="mb-4 flex flex-wrap items-center gap-3">
+                    <p class="font-mono text-xs uppercase tracking-[0.4em] text-neon-violet">
+                        The Member
+                    </p>
+                    <span class="border-2 border-neon-green bg-neon-green px-2 py-0.5 text-[10px] font-black uppercase tracking-widest text-void">
+                        {members.length} minds
+                    </span>
+                </div>
+
+                <h2 class="text-4xl font-black uppercase leading-none tracking-tighter sm:text-6xl">
+                    Kasih know <span class="text-neon-green">Kids.</span>
+                </h2>
+
+                <p class="mt-4 max-w-lg text-sm leading-relaxed text-zinc-400 sm:text-base">
+                    Bagian bagian manusia unik dari segala belantara yang jadi
+                    member 1F, katanya si masuk bareng keluar bareng, kuliah ...
+                </p>
+            </div>
+
+            <div class="flex flex-col items-start gap-2 lg:items-end">
+                <p class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                    drag · scroll · connect
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="border border-neon-green/40 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-neon-green">
+                        Identity
+                    </span>
+                    <span class="border border-neon-sky/40 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-neon-sky">
+                        IG linked
+                    </span>
+                    <span class="border border-neon-yellow/40 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-neon-yellow">
+                        Playlist energy
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-3 border-y border-white/10 py-4">
+            <div class="flex flex-wrap items-center gap-3">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                    Horizontal crew
+                </span>
+                <span class="text-zinc-600">·</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+                    swipe left / right
+                </span>
+            </div>
+
+            <!-- tombol nav -->
+            <div class="flex gap-2">
+                <button
+                    type="button"
+                    data-crew-prev
+                    class="flex h-10 w-10 items-center justify-center border-2 border-neon-green text-neon-green transition hover:bg-neon-green hover:text-void hover:shadow-glow-green"
+                    aria-label="Previous"
+                >
+                    ←
+                </button>
+                <button
+                    type="button"
+                    data-crew-next
+                    class="flex h-10 w-10 items-center justify-center border-2 border-neon-green text-neon-green transition hover:bg-neon-green hover:text-void hover:shadow-glow-green"
+                    aria-label="Next"
+                >
+                    →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- full-bleed carousel (keluar max-width biar kiri-kanan terasa) -->
+    <div class="relative z-10">
+        <!-- fade kiri/kanan -->
+        <div class="pointer-events-none absolute inset-y-0 left-0 z-20 w-12 bg-gradient-to-r from-void to-transparent sm:w-24"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 z-20 w-12 bg-gradient-to-l from-void to-transparent sm:w-24"></div>
+
+        <div
+            data-crew-track
+            class="crew-track flex gap-4 overflow-x-auto px-4 pb-4 pt-2 sm:px-6"
+            style="scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none;"
+        >
+            {track.map((m, i) => (
+                <div
+                    class="w-[min(85vw,320px)] shrink-0 scroll-snap-align-center"
+                    style="scroll-snap-align: center;"
+                    data-index={i}
+                >
+                    <IdentityCard {...m} />
+                </div>
+            ))}
+        </div>
+    </div>
+
+    <div class="relative z-10 mx-auto mt-10 max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center">
+            <p class="max-w-md font-mono text-xs uppercase leading-relaxed tracking-widest text-zinc-500">
+                Different minds. One frequency.
+                <span class="text-neon-green"> 1F — Informatikacaww</span>
+            </p>
+            <a
+                href="/gallery"
+                class="inline-flex items-center gap-2 border-2 border-neon-green bg-transparent px-5 py-3 font-black uppercase tracking-widest text-neon-green transition hover:bg-neon-green hover:text-void hover:shadow-glow-green"
+            >
+                Open gallery
+                <span aria-hidden="true">→</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<style>
+    .crew-track::-webkit-scrollbar {
+        display: none;
+    }
+</style>
+
+<script>
+    const track = document.querySelector(
+        "[data-crew-track]",
+    ) as HTMLElement | null;
+    const prev = document.querySelector("[data-crew-prev]");
+    const next = document.querySelector("[data-crew-next]");
+
+    if (track) {
+        // mulai di set tengah (index 6..11)
+        const card = track.querySelector(
+            "[data-index='6']",
+        ) as HTMLElement | null;
+        requestAnimationFrame(() => {
+            card?.scrollIntoView({
+                inline: "center",
+                block: "nearest",
+                behavior: "instant" as ScrollBehavior,
+            });
+        });
+
+        const scrollByCard = (dir: number) => {
+            const width = track.querySelector("div")?.clientWidth ?? 320;
+            track.scrollBy({ left: dir * (width + 16), behavior: "smooth" });
+        };
+
+        prev?.addEventListener("click", () => scrollByCard(-1));
+        next?.addEventListener("click", () => scrollByCard(1));
+
+        // drag to scroll (mouse)
+        let isDown = false;
+        let startX = 0;
+        let scrollLeft = 0;
+
+        track.addEventListener("mousedown", (e) => {
+            isDown = true;
+            startX = e.pageX - track.offsetLeft;
+            scrollLeft = track.scrollLeft;
+            track.classList.add("cursor-grabbing");
+        });
+        track.addEventListener("mouseleave", () => {
+            isDown = false;
+            track.classList.remove("cursor-grabbing");
+        });
+        track.addEventListener("mouseup", () => {
+            isDown = false;
+            track.classList.remove("cursor-grabbing");
+        });
+        track.addEventListener("mousemove", (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - track.offsetLeft;
+            track.scrollLeft = scrollLeft - (x - startX) * 1.2;
+        });
+    }
+</script>
