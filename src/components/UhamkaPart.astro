@@ -1,13 +1,14 @@
 ---
+import { Image } from "astro:assets";
+import ftii from "../assets/ftii.avif";
+
 interface Props {
-    imageSrc?: string;
+    imageSrc?: ImageMetadata;
     imageAlt?: string;
 }
 
-const {
-    imageSrc = "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1920&q=85",
-    imageAlt = "Arsitektur modern kampus FTII UHAMKA",
-} = Astro.props;
+const { imageSrc = ftii, imageAlt = "Arsitektur modern kampus FTII UHAMKA" } =
+    Astro.props;
 ---
 
 <section
@@ -17,19 +18,27 @@ const {
 >
     <div class="uhamka-sticky-viewport">
         <div class="uhamka-media-frame" data-zoom-frame>
-            <img
+            <Image
                 src={imageSrc}
                 alt={imageAlt}
                 class="uhamka-media-img"
                 loading="eager"
                 decoding="async"
             />
+            <div class="uhamka-image-overlay" aria-hidden="true"></div>
             <div class="uhamka-scrim" data-zoom-scrim aria-hidden="true"></div>
 
             <div class="uhamka-reveal-content" data-zoom-content>
                 <p class="uhamka-eyebrow text-white">FTII</p>
-                <h2 class="uhamka-title text-white">Teknik Informatika — 1F</h2>
+                <h2 class="uhamka-title md:text-8xl bg-gradient-to-r from-white to-neon-green bg-clip-text text-transparent">
+                    Teknik Informatika — 1F
+                </h2>
                 <p class="uhamka-subtitle text-white">The part of UHAMKA</p>
+                <p class="text-sm text-white max-w-sm">
+                    Fakultas Teknologi Industri dan Informatika (FTII) UHAMKA is
+                    located at Jl. Tanah Merdeka No. 6, Rambutan, Ciracas, East
+                    Jakarta. In April 2025
+                </p>
             </div>
         </div>
     </div>
@@ -89,6 +98,21 @@ const {
         pointer-events: none;
     }
 
+    .uhamka-image-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+
+        background: linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.85) 0%,
+            rgba(0, 0, 0, 0.55) 25%,
+            rgba(0, 0, 0, 0.15) 60%,
+            rgba(0, 0, 0, 0) 100%
+        );
+    }
+
     .uhamka-reveal-content {
         position: absolute;
         inset: 0;
@@ -140,11 +164,9 @@ const {
             "Segoe UI",
             Roboto,
             sans-serif;
-        font-size: clamp(2rem, 5.5vw, 4.5rem);
         font-weight: 800;
         line-height: 1.05;
         letter-spacing: -0.03em;
-        color: #ffffff;
     }
 
     .uhamka-subtitle {
@@ -210,7 +232,7 @@ const {
     (() => {
         const INITIAL_W = 400;
         const INITIAL_H = 200;
-        const INITIAL_RADIUS = 12;
+        const INITIAL_RADIUS = 100;
         const REVEAL_THRESHOLD = 0.78;
 
         const prefersReducedMotion = window.matchMedia(

@@ -1,17 +1,22 @@
 ---
 // src/components/send-message.astro
+import { Image, getImage } from "astro:assets";
 import { members } from "../data/member";
 
-const defaultMember = members[0] ?? {
-    name: "Katir - Rifqi Ibrahim",
-    nim: "1234567890",
-    ig: "kattiirrxml",
-    img: "/members/a.avif",
-    artist: "",
-    song: "",
-    quote: "",
-    gender: "boys" as const,
-};
+const defaultMember = members[0];
+
+const optimizedMembers = await Promise.all(
+    members.map(async (member) => ({
+        ...member,
+        optimizedImg: await getImage({
+            src: member.img,
+            width: 56,
+            height: 56,
+            format: "avif",
+            quality: 80,
+        }),
+    })),
+);
 ---
 
 <section
@@ -54,10 +59,13 @@ const defaultMember = members[0] ?? {
         <header class="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800/90 bg-[#090909]/90 px-5 py-4">
             <div class="flex min-w-0 items-center gap-3.5">
                 <div class="relative shrink-0">
-                    <img
+                    <Image
                         id="header-target-img"
                         src={defaultMember.img}
                         alt={defaultMember.name}
+                        width={56}
+                        height={56}
+                        quality={80}
                         class="h-11 w-11 rounded-full border-2 border-[#c8ff00] object-cover"
                     />
                     <span class="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#090909] bg-[#c8ff00]"></span>
@@ -121,15 +129,14 @@ const defaultMember = members[0] ?? {
                     aria-label="Daftar Penerima Pesan"
                     class="max-h-[215px] space-y-1.5 overflow-y-auto pr-1 lg:max-h-[340px]"
                 >
-                    {members.map((member, index) => (
+                    {optimizedMembers.map((member, index) => (
                         <label
                             data-user-item
                             data-username={`${member.name} ${member.ig}`.toLowerCase()}
                             data-name={member.name}
                             data-ig={member.ig}
-                            data-img={member.img}
+                            data-img={member.optimizedImg.src}
                             data-gender={member.gender}
-                            class="group flex cursor-pointer items-center justify-between gap-2 rounded-lg border border-zinc-800/80 bg-[#0d0d0d] px-3 py-2 transition-all hover:border-zinc-700"
                         >
                             <div class="flex min-w-0 items-center gap-2.5">
                                 <input
@@ -140,9 +147,11 @@ const defaultMember = members[0] ?? {
                                     class="peer sr-only"
                                 />
                                 <img
-                                    src={member.img}
+                                    src={member.optimizedImg.src}
                                     alt={member.name}
                                     loading="lazy"
+                                    width="28"
+                                    height="28"
                                     class="h-7 w-7 shrink-0 rounded-full border border-zinc-700 object-cover"
                                 />
                                 <div class="min-w-0">

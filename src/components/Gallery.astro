@@ -1,6 +1,4 @@
 ---
-import Navbar from "../components/Navbar.astro";
-
 const posts = [
     {
         id: 1,
@@ -97,7 +95,7 @@ const posts = [
 
                             <button
                                 type="button"
-                                class="detail-button"
+                                class="detail-button backdrop-blur-sm"
                                 aria-label={`View detail ${p.caption}`}
                             >
                                 View detail ↗
@@ -212,7 +210,6 @@ const posts = [
         color: #090909;
         font-size: 10px;
         font-weight: 900;
-        transform: rotate(-4deg);
     }
 
     .gallery-caption {
