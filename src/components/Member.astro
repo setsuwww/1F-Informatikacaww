@@ -10,13 +10,14 @@ const featuredMembers = members.slice(0, 6);
     class="relative overflow-hidden bg-void px-4 py-24 text-white sm:px-6"
 >
     <div class="relative z-10 mx-auto max-w-7xl">
-        <!-- header (tetap) -->
-        <div class="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <!-- Section heading -->
+        <header class="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div class="max-w-4xl">
                 <div class="mb-4 flex flex-wrap items-center gap-3">
                     <p class="font-mono text-xs uppercase tracking-[0.4em] text-neon-violet">
                         The Member
                     </p>
+
                     <span class="border-2 border-neon-green bg-neon-green px-2 py-0.5 text-[10px] font-black uppercase tracking-widest text-void">
                         {members.length} minds
                     </span>
@@ -31,161 +32,187 @@ const featuredMembers = members.slice(0, 6);
                     member 1F, katanya si masuk bareng keluar bareng, kuliah ...
                 </p>
             </div>
-        </div>
 
-        <div class="mb-6 flex flex-wrap items-center justify-between gap-3 border-y border-white/10 py-4">
+            <a
+                href="/member"
+                class="group hidden items-center gap-3 border-b border-neon-green pb-2 font-mono text-xs uppercase tracking-widest text-neon-green transition-colors hover:text-white lg:inline-flex"
+            >
+                Meet everyone
+                <span class="transition-transform duration-300 group-hover:translate-x-2">
+                    →
+                </span>
+            </a>
+        </header>
+
+        <!-- Carousel information -->
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-y border-white/10 py-4">
             <div class="flex flex-wrap items-center gap-3">
                 <span class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
                     Horizontal crew
                 </span>
-                <span class="text-zinc-600">·</span>
+
+                <span class="text-zinc-700">·</span>
+
                 <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-                    swipe left / right
+                    Drag or swipe to explore
                 </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <span
+                    class="font-mono text-xs text-neon-green"
+                    data-crew-current
+                >
+                    01
+                </span>
+
+                <span class="font-mono text-xs text-zinc-600">/</span>
+
+                <span class="font-mono text-xs text-zinc-500">
+                    {String(featuredMembers.length).padStart(2, "0")}
+                </span>
+
+                <div class="ml-3 flex gap-2">
+                    <button
+                        type="button"
+                        data-crew-prev
+                        aria-label="Previous member"
+                        class="grid h-9 w-9 place-items-center border border-white/15 text-zinc-400 transition hover:border-neon-green hover:text-neon-green disabled:cursor-not-allowed disabled:opacity-30"
+                    >
+                        ←
+                    </button>
+
+                    <button
+                        type="button"
+                        data-crew-next
+                        aria-label="Next member"
+                        class="grid h-9 w-9 place-items-center border border-white/15 text-zinc-400 transition hover:border-neon-green hover:text-neon-green disabled:cursor-not-allowed disabled:opacity-30"
+                    >
+                        →
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- full-bleed carousel (keluar max-width biar kiri-kanan terasa) -->
-
+    <!-- Full-width carousel -->
     <div class="relative z-10">
-        <div class="crew-fade crew-fade-left"></div>
-        <div class="crew-fade crew-fade-right"></div>
+        <!-- Side gradients -->
+        <div
+            class="pointer-events-none absolute inset-y-0 left-0 z-20 w-10 bg-gradient-to-r from-void to-transparent sm:w-24 lg:w-40"
+            aria-hidden="true"
+        ></div>
 
         <div
+            class="pointer-events-none absolute inset-y-0 right-0 z-20 w-10 bg-gradient-to-l from-void to-transparent sm:w-24 lg:w-40"
+            aria-hidden="true"
+        ></div>
+
+        <!-- Track -->
+        <div
             data-crew-track
-            class="crew-track flex gap-4 overflow-x-auto px-4 pb-4 pt-2 sm:px-20"
-            style="scroll-snap-type: x mandatory; scrollbar-width: none;"
+            tabindex="0"
+            role="region"
+            aria-label="Featured members carousel"
+            class="crew-track flex gap-4 overflow-x-auto py-8 outline-none"
         >
-            {featuredMembers.map((m, i) => (
+            {featuredMembers.map((member, index) => (
                 <div
-                    class="w-[min(85vw,320px)] shrink-0"
-                    style="scroll-snap-align: center;"
+                    data-crew-card
+                    data-index={index}
+                    class="crew-item w-[85vw] max-w-[320px] shrink-0"
+                    style={`scroll-snap-align: center;`}
                 >
-                    <IdentityCard {...m} />
+                    <IdentityCard {...member} />
                 </div>
             ))}
         </div>
     </div>
 
-    <div class="relative z-10 mx-auto mt-10 max-w-7xl">
+    <!-- Carousel progress -->
+    <div class="relative z-10 mx-auto mt-4 max-w-7xl px-2">
+        <div class="h-px w-full overflow-hidden bg-white/10">
+            <div
+                data-crew-progress
+                class="h-full w-0 bg-neon-green transition-[width] duration-300"
+            ></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="relative z-10 mx-auto mt-12 max-w-7xl">
         <div class="flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center">
             <span class="font-mono text-xs uppercase leading-relaxed tracking-widest text-neon-green">
-                {" "}
                 1F — Informatikacaww
             </span>
+
             <a
                 href="/member"
-                class="inline-flex items-center gap-2 border-2 border-neon-green bg-transparent px-4 py-2 font-black uppercase tracking-wider text-[#c8ff00] transition hover:bg-[#c8ff00] hover:text-void"
+                class="group inline-flex items-center gap-3 border-2 border-neon-green bg-transparent px-4 py-2 font-black uppercase tracking-wider text-neon-green transition-colors hover:bg-neon-green hover:text-void"
             >
                 View Member
-                <span aria-hidden="true">→</span>
+                <span class="transition-transform duration-300 group-hover:translate-x-1">
+                    →
+                </span>
             </a>
         </div>
     </div>
 </section>
 
 <style>
-    .crew-track::-webkit-scrollbar {
-        display: none;
-    }
-
-    .crew-carousel {
-        position: relative;
-        width: 100%;
-    }
-
-    /* Gradient hitam di kedua sisi */
-    .crew-fade {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        width: clamp(50px, 15vw, 220px);
-        z-index: 20;
-        pointer-events: none;
-    }
-
-    .crew-fade-left {
-        left: 0;
-        background: linear-gradient(
-            to right,
-            #090909 0%,
-            rgb(9 9 9 / 85%) 30%,
-            transparent 100%
-        );
-    }
-
-    .crew-fade-right {
-        right: 0;
-        background: linear-gradient(
-            to left,
-            #090909 0%,
-            rgb(9 9 9 / 85%) 30%,
-            transparent 100%
-        );
-    }
-
-    /* Carousel track */
     .crew-track {
+        padding-inline: max(1rem, calc((100% - min(85vw, 320px)) / 2));
         scroll-snap-type: x mandatory;
         scroll-behavior: smooth;
         scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
+        cursor: grab;
     }
 
     .crew-track::-webkit-scrollbar {
         display: none;
     }
 
-    /* Default card: kecil dan redup */
-    .crew-item {
-        position: relative;
-        opacity: 0.38;
-        transform: scale(0.78);
-        filter: grayscale(65%) brightness(0.65);
-        transition:
-            transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
-            opacity 500ms ease,
-            filter 500ms ease;
-        will-change: transform;
+    .crew-track.is-dragging {
+        cursor: grabbing;
+        scroll-behavior: auto;
+        user-select: none;
     }
 
-    /* Active card: besar dan terang */
+    .crew-item {
+        position: relative;
+        opacity: 0.4;
+        transform: scale(0.88);
+        filter: grayscale(65%) brightness(0.65);
+        transition:
+            transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+            opacity 500ms ease,
+            filter 500ms ease;
+    }
+
     .crew-item.is-active {
         z-index: 10;
         opacity: 1;
-        transform: scale(1.12);
+        transform: scale(1.04);
         filter: grayscale(0%) brightness(1);
     }
 
-    /* Highlight neon */
     .crew-item.is-active::after {
-        content: "";
         position: absolute;
         inset: -2px;
-        z-index: -1;
-        border: 1px solid rgb(182 255 0 / 55%);
-        box-shadow:
-            0 0 18px rgb(182 255 0 / 18%),
-            0 0 45px rgb(182 255 0 / 10%);
+        z-index: 2;
+        border: 1px solid rgb(200 255 0 / 50%);
+        content: "";
         pointer-events: none;
-        transition: opacity 400ms ease;
     }
 
-    /* Mobile adjustment */
     @media (max-width: 640px) {
         .crew-item {
-            transform: scale(0.82);
-            opacity: 0.45;
+            transform: scale(0.92);
         }
 
         .crew-item.is-active {
-            transform: scale(1.08);
-            opacity: 1;
-        }
-
-        .crew-fade {
-            width: 35px;
+            transform: scale(1);
         }
     }
 
@@ -193,54 +220,196 @@ const featuredMembers = members.slice(0, 6);
         .crew-item {
             transition: none;
         }
+
+        .crew-track {
+            scroll-behavior: auto;
+        }
     }
 </style>
 
 <script>
-    const track = document.querySelector<HTMLElement>("[data-crew-track]");
-    const cards = track
-        ? Array.from(track.querySelectorAll<HTMLElement>("[data-crew-card]"))
-        : [];
+    const initCrewCarousel = () => {
+        const track = document.querySelector<HTMLElement>("[data-crew-track]");
 
-    if (track && cards.length) {
-        let ticking = false;
+        if (!track || track.dataset.initialized === "true") return;
 
-        const updateActiveCard = () => {
-            const trackRect = track.getBoundingClientRect();
-            const center = trackRect.left + trackRect.width / 2;
+        track.dataset.initialized = "true";
 
-            let closestCard: HTMLElement | null = null;
+        const section = track.closest("#member");
+        if (!section) return;
+
+        const cards = Array.from(
+            track.querySelectorAll<HTMLElement>("[data-crew-card]"),
+        );
+
+        const previousButton =
+            section.querySelector<HTMLButtonElement>("[data-crew-prev]");
+
+        const nextButton =
+            section.querySelector<HTMLButtonElement>("[data-crew-next]");
+
+        const currentLabel = section.querySelector<HTMLElement>(
+            "[data-crew-current]",
+        );
+
+        const progress = section.querySelector<HTMLElement>(
+            "[data-crew-progress]",
+        );
+
+        if (!cards.length) return;
+
+        let frame = 0;
+        let activeIndex = -1;
+
+        // Update active card and carousel indicators
+        const updateCarousel = () => {
+            const trackCenter =
+                track.getBoundingClientRect().left + track.clientWidth / 2;
+
+            let closestIndex = 0;
             let closestDistance = Infinity;
 
-            cards.forEach((card) => {
+            cards.forEach((card, index) => {
                 const rect = card.getBoundingClientRect();
                 const cardCenter = rect.left + rect.width / 2;
-                const distance = Math.abs(center - cardCenter);
+                const distance = Math.abs(trackCenter - cardCenter);
 
                 if (distance < closestDistance) {
                     closestDistance = distance;
-                    closestCard = card;
+                    closestIndex = index;
                 }
             });
 
-            cards.forEach((card) => {
-                card.classList.toggle("is-active", card === closestCard);
-            });
+            if (activeIndex !== closestIndex) {
+                activeIndex = closestIndex;
 
-            ticking = false;
+                cards.forEach((card, index) => {
+                    const isActive = index === activeIndex;
+
+                    card.classList.toggle("is-active", isActive);
+                    card.setAttribute(
+                        "aria-current",
+                        isActive ? "true" : "false",
+                    );
+                });
+
+                if (currentLabel) {
+                    currentLabel.textContent = String(activeIndex + 1).padStart(
+                        2,
+                        "0",
+                    );
+                }
+            }
+
+            if (progress) {
+                const percentage =
+                    cards.length > 1
+                        ? (activeIndex / (cards.length - 1)) * 100
+                        : 100;
+
+                progress.style.width = `${percentage}%`;
+            }
+
+            if (previousButton) {
+                previousButton.disabled = activeIndex === 0;
+            }
+
+            if (nextButton) {
+                nextButton.disabled = activeIndex === cards.length - 1;
+            }
+
+            frame = 0;
         };
 
         const requestUpdate = () => {
-            if (ticking) return;
-
-            ticking = true;
-            requestAnimationFrame(updateActiveCard);
+            if (frame) return;
+            frame = requestAnimationFrame(updateCarousel);
         };
 
-        track.addEventListener("scroll", requestUpdate, { passive: true });
+        // Scroll to a specific card
+        const scrollToCard = (index: number) => {
+            const target = cards[index];
+            if (!target) return;
+
+            target.scrollIntoView({
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+                    .matches
+                    ? "instant"
+                    : "smooth",
+                block: "nearest",
+                inline: "center",
+            });
+        };
+
+        previousButton?.addEventListener("click", () => {
+            scrollToCard(Math.max(0, activeIndex - 1));
+        });
+
+        nextButton?.addEventListener("click", () => {
+            scrollToCard(Math.min(cards.length - 1, activeIndex + 1));
+        });
+
+        // Scroll interaction
+        track.addEventListener("scroll", requestUpdate, {
+            passive: true,
+        });
+
         window.addEventListener("resize", requestUpdate);
 
-        // Initial active card
+        // Mouse drag interaction
+        let startX = 0;
+        let startScroll = 0;
+        let isDragging = false;
+        let hasMoved = false;
+
+        track.addEventListener("pointerdown", (event) => {
+            if (event.pointerType !== "mouse" || event.button !== 0) {
+                return;
+            }
+
+            isDragging = true;
+            hasMoved = false;
+            startX = event.clientX;
+            startScroll = track.scrollLeft;
+        });
+
+        window.addEventListener("pointermove", (event) => {
+            if (!isDragging) return;
+
+            const distance = event.clientX - startX;
+
+            if (Math.abs(distance) > 5) {
+                hasMoved = true;
+                track.classList.add("is-dragging");
+                track.scrollLeft = startScroll - distance;
+            }
+        });
+
+        window.addEventListener("pointerup", () => {
+            isDragging = false;
+            track.classList.remove("is-dragging");
+
+            if (hasMoved) {
+                requestUpdate();
+            }
+        });
+
+        // Prevent accidental clicks after dragging
+        track.addEventListener(
+            "click",
+            (event) => {
+                if (!hasMoved) return;
+
+                event.preventDefault();
+                event.stopPropagation();
+                hasMoved = false;
+            },
+            true,
+        );
+
         requestUpdate();
-    }
+    };
+
+    document.addEventListener("astro:page-load", initCrewCarousel);
+    initCrewCarousel();
 </script>

@@ -1,62 +1,272 @@
 ---
-// About.astro
+const principles = [
+    {
+        number: "01",
+        title: "Character",
+        color: "text-neon-yellow",
+        border: "border-neon-yellow",
+        description: "Setiap individu punya cerita.",
+    },
+    {
+        number: "02",
+        title: "Ideas",
+        color: "text-[#c8ff00]",
+        border: "border-[#c8ff00]",
+        description: "Banyak kepala, banyak gagasan.",
+    },
+    {
+        number: "03",
+        title: "Ambition",
+        color: "text-neon-sky",
+        border: "border-neon-sky",
+        description: "Berani punya mimpi besar.",
+    },
+    {
+        number: "04",
+        title: "One room",
+        color: "text-neon-violet",
+        border: "border-neon-violet",
+        description: "Berbeda, tapi tetap satu ruang.",
+    },
+];
 ---
 
 <section
     id="about"
-    class="mt-20 h-[60vh] relative overflow-hidden bg-[#090909] px-6 py-24 text-white"
+    class="about-section relative mt-20 overflow-hidden bg-[#090909] px-6 py-28 text-white"
 >
-    <div class="pointer-events-none absolute -right-20 top-10 h-64 w-64 rounded-full bg-[#a855f7]/20 blur-3xl"></div>
-    <div class="pointer-events-none absolute -left-16 bottom-10 h-48 w-48 rounded-full bg-[#c8ff00]/10 blur-3xl"></div>
+    <!-- Ambient background -->
+    <div
+        class="about-orb pointer-events-none absolute -right-20 top-10 h-64 w-64 rounded-full bg-[#a855f7]/20 blur-3xl"
+        aria-hidden="true"
+    ></div>
 
-    <div class="relative z-10 mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-        <div>
-            <p class="mb-3 font-mono text-xs uppercase tracking-wider text-[#eab308]">
+    <div
+        class="about-orb pointer-events-none absolute -left-16 bottom-10 h-48 w-48 rounded-full bg-[#c8ff00]/10 blur-3xl"
+        aria-hidden="true"
+    ></div>
+
+    <div
+        class="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] bg-[size:28px_28px] opacity-20"
+        aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 mx-auto grid max-w-7xl gap-16 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+        <!-- Introduction -->
+        <div class="about-reveal">
+            <p class="mb-4 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-[#eab308]">
+                <span class="h-px w-8 bg-[#eab308]"></span>
                 About · Who We Are
             </p>
-            <h2 class="text-4xl font-black uppercase leading-none tracking-tighter sm:text-6xl">
-                <span class="text-3xl">Mahasiswa atau</span>
-                <br />
-                <span class="text-[#c8ff00]">Mahasigma?.</span>
+
+            <h2 class="text-4xl font-black uppercase leading-[0.9] tracking-tighter sm:text-6xl">
+                <span class="block text-3xl sm:text-4xl">Mahasiswa atau</span>
+
+                <span class="about-highlight mt-2 block text-[#c8ff00]">
+                    Mahasigma<span class="text-white">?</span>
+                </span>
             </h2>
-            <div class="mb-4 mt-6 font-black uppercase tracking-widest text-neon-rose">
+
+            <p class="mt-7 font-black uppercase tracking-[0.2em] text-neon-rose">
                 Atau dua-duanya?
-            </div>
+            </p>
+
             <a
                 href="/about"
-                class="inline-flex font-mono text-xs uppercase tracking-widest text-[#a855f7] hover:text-neon-violet hover:scale-105 transition-transform"
+                class="group mt-8 inline-flex items-center gap-3 border-b border-[#a855f7]/50 pb-2 font-mono text-xs uppercase tracking-widest text-[#a855f7] transition-colors hover:border-[#c8ff00] hover:text-[#c8ff00]"
             >
                 Gas Review
+                <span class="transition-transform duration-300 group-hover:translate-x-2">
+                    →
+                </span>
             </a>
+
+            <div class="mt-16 hidden items-center gap-4 font-mono text-[10px] uppercase tracking-widest text-zinc-600 sm:flex">
+                <span class="h-px w-12 bg-zinc-700"></span>
+                Scroll to discover
+            </div>
         </div>
 
-        <div class="space-y-6 border-l-4 border-[#c8ff00] pl-6">
-            <p class="text-lg leading-relaxed text-zinc-300">
-                <strong class="text-white">1F — Informatikacaww</strong> bukan
-                sekadar kumpulan mahasiswa Informatika. Ini tentang sekumpulan
-                individu mahasigma abis dengan ambisi gila, kita adalah pemegang
-                80% saham Uhamka.
-            </p>
-            <p class="text-zinc-400">
+        <!-- Description -->
+        <div class="about-reveal space-y-7" style="--about-delay: 150ms">
+            <div class="border-l-2 border-[#c8ff00] pl-6">
+                <p class="text-lg leading-relaxed text-zinc-300 sm:text-xl">
+                    <strong class="text-white">1F — Informatikacaww</strong>
+                    bukan sekadar kumpulan mahasiswa Informatika. Ini tentang
+                    sekumpulan individu mahasigma abis dengan ambisi gila, kita
+                    adalah pemegang 80% saham Uhamka.
+                </p>
+            </div>
+
+            <p class="pl-6 text-sm leading-8 text-zinc-500 sm:text-base">
                 Terlalu banyak hal yang kita sukai bersama, ngediscord bareng,
                 ngeroasting bareng, mapel favorit kita itu mapel Pak Zuhri,
                 Pengantar Teknologi Informasi dan Sistem Digital, couple
                 favorite kita ada Damar dan Pais, sweet banget sih ini.
             </p>
-            <ul class="grid gap-3 font-mono text-sm uppercase tracking-wider text-[#c8ff00] sm:grid-cols-2">
-                <li class="border border-dashed border-neon-yellow px-3 py-2 text-neon-yellow">
-                    01 · Character
-                </li>
-                <li class="border border-dashed border-[#c8ff00] px-3 py-2 text-[#c8ff00]">
-                    02 · Ideas
-                </li>
-                <li class="border border-dashed border-neon-sky px-3 py-2 text-neon-sky">
-                    03 · Ambition
-                </li>
-                <li class="border border-dashed border-neon-violet px-3 py-2 text-neon-violet">
-                    04 · One room
-                </li>
-            </ul>
+
+            <!-- Principles -->
+            <div class="grid grid-cols-2 gap-3 pt-3">
+                {principles.map((item, index) => (
+                    <article
+                        class:list={[
+                            "principle-card group relative overflow-hidden border border-dashed border-white/15 p-4 transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.03]",
+                            item.border,
+                        ]}
+                        style={`--card-delay: ${index * 100}ms`}
+                    >
+                        <div class="flex items-center justify-between gap-3">
+                            <span
+                                class:list={["font-mono text-xs", item.color]}
+                            >
+                                {item.number}
+                            </span>
+
+                            <span class="h-px flex-1 bg-white/10 transition-all duration-300 group-hover:bg-current"></span>
+
+                            <span class="text-xs text-zinc-600 transition-transform duration-300 group-hover:rotate-45 group-hover:text-white">
+                                ↗
+                            </span>
+                        </div>
+
+                        <h3
+                            class:list={[
+                                "mt-5 text-sm font-black uppercase tracking-widest",
+                                item.color,
+                            ]}
+                        >
+                            {item.title}
+                        </h3>
+
+                        <p class="mt-2 text-xs leading-relaxed text-zinc-500 transition-colors group-hover:text-zinc-300">
+                            {item.description}
+                        </p>
+
+                        <div class="absolute bottom-0 left-0 h-px w-0 bg-current transition-all duration-500 group-hover:w-full"></div>
+                    </article>
+                ))}
+            </div>
         </div>
     </div>
 </section>
+
+<style>
+    .about-reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+            opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
+            transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: var(--about-delay, 0ms);
+    }
+
+    .about-section.is-visible .about-reveal {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .about-highlight {
+        transition: letter-spacing 400ms ease;
+    }
+
+    .about-section.is-visible .about-highlight:hover {
+        letter-spacing: -0.04em;
+    }
+
+    .principle-card {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    .about-section.is-visible .principle-card {
+        animation: card-enter 600ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation-delay: var(--card-delay, 0ms);
+    }
+
+    .about-orb {
+        transform: translate(var(--about-x, 0px), var(--about-y, 0px));
+        transition: transform 500ms ease-out;
+    }
+
+    @keyframes card-enter {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .about-reveal,
+        .principle-card {
+            opacity: 1;
+            transform: none;
+            animation: none !important;
+            transition: none;
+        }
+
+        .about-orb {
+            transform: none;
+        }
+    }
+</style>
+
+<script>
+    const initAbout = () => {
+        const section = document.querySelector<HTMLElement>(".about-section");
+
+        if (!section || section.dataset.initialized === "true") return;
+
+        section.dataset.initialized = "true";
+
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        // Reveal on scroll
+        if (reduceMotion) {
+            section.classList.add("is-visible");
+        } else {
+            const observer = new IntersectionObserver(
+                ([entry]) => {
+                    if (entry.isIntersecting) {
+                        section.classList.add("is-visible");
+                        observer.disconnect();
+                    }
+                },
+                { threshold: 0.15 },
+            );
+
+            observer.observe(section);
+        }
+
+        // Ambient pointer interaction
+        if (reduceMotion || !window.matchMedia("(pointer: fine)").matches) {
+            return;
+        }
+
+        let frame = 0;
+
+        section.addEventListener("pointermove", (event) => {
+            const bounds = section.getBoundingClientRect();
+
+            const x = (event.clientX - bounds.left - bounds.width / 2) / 30;
+            const y = (event.clientY - bounds.top - bounds.height / 2) / 30;
+
+            if (frame) cancelAnimationFrame(frame);
+
+            frame = requestAnimationFrame(() => {
+                section.style.setProperty("--about-x", `${x}px`);
+                section.style.setProperty("--about-y", `${y}px`);
+                frame = 0;
+            });
+        });
+
+        section.addEventListener("pointerleave", () => {
+            section.style.setProperty("--about-x", "0px");
+            section.style.setProperty("--about-y", "0px");
+        });
+    };
+
+    document.addEventListener("astro:page-load", initAbout);
+    initAbout();
+</script>

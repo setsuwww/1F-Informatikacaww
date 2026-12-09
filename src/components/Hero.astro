@@ -1,87 +1,233 @@
 ---
-// Hero.astro
+const marqueeItems = [
+    { label: "FAKULTAS TEKNIK", color: "text-neon-rose" },
+    { label: "TEKNIK INFORMATIKA", color: "text-neon-yellow" },
+    { label: "1F", color: "text-neon-green" },
+    { label: "UHAMKA", color: "text-neon-sky" },
+    { label: "A - 26", color: "text-neon-violet" },
+];
 ---
 
-<section class="hero relative min-h-screen flex flex-col justify-center overflow-hidden bg-[#090909] text-white">
-    <div class="relative z-10 mx-auto max-w-6xl px-6 py-24">
-        <p class="mb-4 font-mono text-sm uppercase tracking-[0.15em] text-[#c8ff00]">
-            Welcome to the Block
-        </p>
+<section
+    id="home"
+    class="hero relative flex min-h-screen flex-col justify-center overflow-hidden bg-void text-white"
+>
+    <!-- Background decoration -->
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div class="hero-orb absolute -right-40 top-1/4 h-96 w-96 rounded-full `bg-neon-green/6 blur-[120px]"></div>
+        <div class="hero-orb absolute -left-40 bottom-0 h-80 w-80 rounded-full bg-sky-400/ blur-[110px]"></div>
+        <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.055)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.055)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:linear-gradient(to_bottom,black,transparent)]"></div>
+    </div>
 
-        <h1 class="hero-title max-w-6xl font-black uppercase leading-[0.9] tracking-tighter text-5xl sm:text-6xl md:text-7xl lg:text-8xl">
-            <span class="block text-white">
-                Muda{" "}
-                <span class="font-[cursive] text-[#38bdf8]">berkelana</span>
-            </span>
-            <span class="block text-white">Tua bercerita</span>
-            <span class="block mt-2 text-[#c8ff00] drop-shadow-[0_0_20px_rgba(200,255,0,0.45)]">
-                This is 1F.
-            </span>
-        </h1>
-
-        <p class="mt-4 max-w-md font-mono text-sm text-zinc-400">
-            Angkatan 26 · FTII - Teknik Informatika
-        </p>
-
-        <div class="mt-10 flex flex-wrap items-center gap-4">
-            <a
-                href="/#member"
-                class="group relative inline-flex items-center gap-2 overflow-hidden border-2 border-neon-green bg-neon-green px-4 py-2 font-black uppercase tracking-wider text-black transition hover:bg-transparent hover:text-neon-green"
+    <!-- Hero content -->
+    <div class="relative z-10 mx-auto w-full max-w-6xl px-6 py-32">
+        <div class="hero-content">
+            <p
+                class="hero-reveal mb-5 font-mono text-xs uppercase tracking-[0.2em] text-[#c8ff00]"
+                style="--delay: 100ms"
             >
-                <span class="relative z-10">Explore the Member</span>
-                <span class="relative z-10 transition group-hover:translate-x-1">
-                    →
+                Welcome to the Block
+            </p>
+
+            <h1 class="hero-title max-w-6xl text-5xl font-black uppercase leading-[0.88] tracking-[-0.065em] sm:text-6xl md:text-7xl lg:text-8xl">
+                <span class="hero-reveal block" style="--delay: 200ms">
+                    Muda
+                    <span class="font-[cursive] font-normal tracking-tight text-sky-400">
+                        berkelana
+                    </span>
                 </span>
-            </a>
-            <a
-                href="/#about"
-                class="font-mono text-xs uppercase tracking-widest text-[#a855f7] hover:text-neon-violet hover:scale-105 transition-transform"
+
+                <span class="hero-reveal mt-3 block" style="--delay: 350ms">
+                    Tua bercerita
+                </span>
+
+                <span
+                    class="hero-reveal mt-5 block text-neon-green"
+                    style="--delay: 500ms"
+                >
+                    This is 1F.
+                </span>
+            </h1>
+
+            <p
+                class="hero-reveal mt-6 max-w-md font-mono text-xs uppercase tracking-wider text-zinc-500 sm:text-sm"
+                style="--delay: 650ms"
             >
-                scroll to unlock
-            </a>
+                Angkatan 26 <span class="mx-2 text-[#c8ff00]">·</span>
+                FTII - Teknik Informatika
+            </p>
+
+            <div
+                class="hero-reveal mt-10 flex flex-wrap items-center gap-6"
+                style="--delay: 800ms"
+            >
+                <a
+                    href="/#member"
+                    class="group inline-flex items-center gap-3 border border-[#c8ff00] bg-[#c8ff00] px-5 py-3 text-xs font-black uppercase tracking-wider text-black transition-colors duration-300 hover:bg-transparent hover:text-[#c8ff00]"
+                >
+                    Explore the Member
+                    <span
+                        class="transition-transform duration-300 group-hover:translate-x-1"
+                        aria-hidden="true"
+                    >
+                        →
+                    </span>
+                </a>
+
+                <a
+                    href="/#about"
+                    class="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-violet-400 transition-colors hover:text-violet-300"
+                >
+                    Scroll to unlock
+                    <span
+                        class="transition-transform duration-300 group-hover:translate-y-1"
+                        aria-hidden="true"
+                    >
+                        ↓
+                    </span>
+                </a>
+            </div>
         </div>
     </div>
 
-    <!-- marquee -->
-    <div class="absolute bottom-0 left-0 w-full overflow-hidden border-t border-[#c8ff00]/30 bg-black/60 py-3">
-        <div class="marquee flex whitespace-nowrap font-black uppercase tracking-widest text-[#c8ff00]">
-            <span class="mx-8 text-neon-rose">FAKULTAS TEKNIK</span>
-            <span class="mx-8 text-neon-yellow">TEKNIK INFORMATIKA</span>
-            <span class="mx-8 text-neon-green">1F</span>
-            <span class="mx-8 text-neon-sky">UHAMKA</span>
-            <span class="mx-8 text-neon-violet">A - 26</span>
-            <span class="mx-8 text-neon-rose">FAKULTAS TEKNIK</span>
-            <span class="mx-8 text-neon-yellow">TEKNIK INFORMATIKA</span>
-            <span class="mx-8 text-neon-green">1F</span>
-            <span class="mx-8 text-neon-sky">UHAMKA</span>
-            <span class="mx-8 text-neon-violet">A - 26</span>
-            <span class="mx-8 text-neon-rose">FAKULTAS TEKNIK</span>
-            <span class="mx-8 text-neon-yellow">TEKNIK INFORMATIKA</span>
-            <span class="mx-8 text-neon-green">1F</span>
-            <span class="mx-8 text-neon-sky">UHAMKA</span>
-            <span class="mx-8 text-neon-violet">A - 26</span>
-            <span class="mx-8 text-neon-rose">FAKULTAS TEKNIK</span>
-            <span class="mx-8 text-neon-yellow">TEKNIK INFORMATIKA</span>
-            <span class="mx-8 text-neon-green">1F</span>
-            <span class="mx-8 text-neon-sky">UHAMKA</span>
-            <span class="mx-8 text-neon-violet">A - 26</span>
+    <!-- Marquee -->
+    <div class="absolute bottom-0 left-0 z-10 w-full overflow-hidden border-t border-[#c8ff00]/20 bg-black/60 py-4 backdrop-blur-sm">
+        <div
+            class="marquee-track flex w-max"
+            aria-label="Fakultas Teknik, Teknik Informatika, 1F, UHAMKA, Angkatan 26"
+        >
+            {Array.from({ length: 2 }, () => marqueeItems)
+                .flat()
+                .map((item) => (
+                    <span
+                        class:list={[
+                            "mx-8 shrink-0 font-mono text-xs font-bold uppercase tracking-[0.2em]",
+                            item.color,
+                        ]}
+                        aria-hidden="true"
+                    >
+                        {item.label}
+                    </span>
+                ))}
         </div>
     </div>
 </section>
 
 <style>
-    .marquee {
-        animation: marquee 28s linear infinite;
+    .hero-title {
+        font-stretch: condensed;
     }
+
+    .hero-reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+            opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
+            transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition-delay: var(--delay, 0ms);
+    }
+
+    .hero.is-visible .hero-reveal {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .marquee-track {
+        animation: marquee 30s linear infinite;
+    }
+
+    .marquee-track:hover {
+        animation-play-state: paused;
+    }
+
     @keyframes marquee {
         from {
             transform: translateX(0);
         }
+
         to {
             transform: translateX(-50%);
         }
     }
-    .hero-title {
-        font-stretch: condensed;
+
+    @media (prefers-reduced-motion: reduce) {
+        .hero-reveal {
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+
+        .marquee-track {
+            animation: none;
+        }
     }
 </style>
+
+<script>
+    const initHero = () => {
+        const hero = document.querySelector<HTMLElement>(".hero");
+
+        if (!hero || hero.dataset.initialized === "true") return;
+
+        hero.dataset.initialized = "true";
+
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        // Entrance animation
+        if (reduceMotion) {
+            hero.classList.add("is-visible");
+        } else {
+            const observer = new IntersectionObserver(
+                ([entry]) => {
+                    if (entry.isIntersecting) {
+                        hero.classList.add("is-visible");
+                        observer.disconnect();
+                    }
+                },
+                { threshold: 0.15 },
+            );
+
+            observer.observe(hero);
+        }
+
+        // Mouse parallax
+        if (reduceMotion || !window.matchMedia("(pointer: fine)").matches) {
+            return;
+        }
+
+        let animationFrame = 0;
+        let pointerX = 0;
+        let pointerY = 0;
+
+        const updateParallax = () => {
+            hero.style.setProperty("--pointer-x", `${pointerX}px`);
+            hero.style.setProperty("--pointer-y", `${pointerY}px`);
+            animationFrame = 0;
+        };
+
+        hero.addEventListener("pointermove", (event) => {
+            const bounds = hero.getBoundingClientRect();
+
+            pointerX = (event.clientX - bounds.left - bounds.width / 2) / 35;
+            pointerY = (event.clientY - bounds.top - bounds.height / 2) / 35;
+
+            if (!animationFrame) {
+                animationFrame = requestAnimationFrame(updateParallax);
+            }
+        });
+
+        hero.addEventListener("pointerleave", () => {
+            pointerX = 0;
+            pointerY = 0;
+
+            if (!animationFrame) {
+                animationFrame = requestAnimationFrame(updateParallax);
+            }
+        });
+    };
+
+    document.addEventListener("astro:page-load", initHero);
+    initHero();
+</script>
