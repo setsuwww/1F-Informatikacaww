@@ -1,0 +1,326 @@
+---
+// src/pages/about.astro
+const pillars = [
+    {
+        code: "01",
+        title: "Character",
+        accent: "text-[#eab308] border-[#eab308]/60 bg-[#eab308]/5",
+        summary:
+            "Isinya karakter unik dengan gaya komunikasi masing-masing—dari yang kalem sampai yang paling gampang kena roasting di grup.",
+        detail: "Tetap nyambung baik pas diskusi tugas maupun pas bahas hal-hal paling random jam dua malam.",
+    },
+    {
+        code: "02",
+        title: "Ideas",
+        accent: "text-[#c8ff00] border-[#c8ff00]/60 bg-[#c8ff00]/5",
+        summary:
+            "Ide sering muncul mendadak dari obrolan santai, eksperimen kode, sampai celetukan absurd pas lagi nunggu dosen atau kelas mulai.",
+        detail: "Dari konsep proyek kecil, mini-tools, sampai skenario lore kelas yang makin lama makin berkembang.",
+    },
+    {
+        code: "03",
+        title: "Ambition",
+        accent: "text-[#38bdf8] border-[#38bdf8]/60 bg-[#38bdf8]/5",
+        summary:
+            "Ambisi mahasigma tingkat lanjut: pengin terus upgrade skill teknis sambil tetap survive menghadapi realita perkuliahan.",
+        detail: "Claim pemegang 80% saham Uhamka boleh bercanda, tapi semangat belajar dan saling push biar nggak ketinggalan tetap jalan.",
+    },
+    {
+        code: "04",
+        title: "One room",
+        accent: "text-[#a855f7] border-[#a855f7]/60 bg-[#a855f7]/10",
+        summary:
+            "Satu ruang kelas yang menyatukan berbagai kepala, selera humor, dan ritme belajar ke dalam satu frekuensi yang sama.",
+        detail: "Di ruang yang sama inilah cerita-cerita kecil 1F lahir dan bikin suasana kuliah nggak terasa datar.",
+    },
+];
+
+const loreItems = [
+    {
+        tag: "Academics",
+        title: "Mapel Pak Zuhri: PTI & Sistem Digital",
+        badgeColor: "text-[#c8ff00] border-[#c8ff00]/40 bg-[#c8ff00]/10",
+        body: "Dua mata kuliah yang paling sering jadi bahan diskusi dan favorit anak-anak 1F—mulai dari logika dasar, gerbang logika, sistem bilangan, sampai fondasi dunia informatika.",
+    },
+    {
+        tag: "Culture",
+        title: "Discord Bareng & Roasting Sehat",
+        badgeColor: "text-[#38bdf8] border-[#38bdf8]/40 bg-[#38bdf8]/10",
+        body: "Ruang nongkrong digital tempat pindah dari bahas materi kuliah ke mabar, ngobrol ngalor-ngidul, dan saling roasting tanpa baper.",
+    },
+    {
+        tag: "Lore",
+        title: "Couple Favorit Kelas: Damar & Pais",
+        badgeColor: "text-[#f43f5e] border-[#f43f5e]/40 bg-[#f43f5e]/10",
+        body: "Ikon kemesraan versi 1F yang selalu sukses bikin satu kelas ikut senyum-senyum sendiri tiap kali momennya ke-spill.",
+    },
+    {
+        tag: "Lore",
+        title: "Pemegang 80% Saham Uhamka",
+        badgeColor: "text-[#a855f7] border-[#a855f7]/40 bg-[#a855f7]/10",
+        body: "Narasi kebanggaan khas Informatikacaww: rasa memiliki tinggi terhadap ruang gerak kelas dan semangat saling dukung di kampus.",
+    },
+];
+
+const stats = [
+    { label: "Class Identity", value: "1F", accent: "text-[#c8ff00]" },
+    { label: "Uhamka Shares", value: "80%*", accent: "text-[#a855f7]" },
+    { label: "Fav Courses", value: "PTI & SD", accent: "text-[#eab308]" },
+    { label: "Top Couple", value: "Damar × Pais", accent: "text-[#f43f5e]" },
+];
+---
+
+<html lang="id" class="dark scroll-smooth">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>About — 1F Informatikacaww</title>
+    </head>
+    <body class="min-h-screen bg-[#090909] text-white antialiased selection:bg-[#c8ff00] selection:text-black">
+        <!-- Ambient Glow Background -->
+        <div class="pointer-events-none fixed inset-0 overflow-hidden">
+            <div class="absolute -right-24 top-12 h-80 w-80 rounded-full bg-[#a855f7]/20 blur-3xl"></div>
+            <div class="absolute -left-24 bottom-12 h-72 w-72 rounded-full bg-[#c8ff00]/10 blur-3xl"></div>
+        </div>
+
+        <!-- Top Navigation Bar -->
+        <header class="relative z-10 border-b border-zinc-800/80 bg-[#090909]/85 backdrop-blur-md">
+            <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+                <a
+                    href="/"
+                    class="font-mono text-xs uppercase tracking-widest text-zinc-400 transition-colors hover:text-[#c8ff00]"
+                >
+                    ← Back to Home
+                </a>
+                <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#c8ff00]">
+                    <span class="inline-block h-2 w-2 rounded-full bg-[#c8ff00]"></span>
+                    <span>1F // About Dossier</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="relative z-10 mx-auto max-w-7xl space-y-20 px-6 py-16 md:py-24">
+            <!-- Hero Section -->
+            <section class="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+                <div class="space-y-5">
+                    <p class="font-mono text-xs uppercase tracking-widest text-[#eab308]">
+                        About · Deep Dive · 1F Informatikacaww
+                    </p>
+                    <h1 class="text-5xl font-black uppercase leading-[0.95] tracking-tighter sm:text-7xl">
+                        <span>Bukan Sekadar</span>
+                        <br />
+                        <span class="text-[#c8ff00]">Mahasiswa.</span>
+                        <br />
+                        <span class="text-[#a855f7]">Ini 1F.</span>
+                    </h1>
+                    <p class="max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+                        Di balik label{" "}
+                        <strong class="text-white">1F — Informatikacaww</strong>
+                        , ada dinamika kelas yang penuh celetukan, ambisi
+                        mahasigma, sesi Discord sampai lupa waktu, roasting yang
+                        selalu tepat sasaran, sampai cerita manis{" "}
+                        <span class="text-[#f43f5e] font-semibold">
+                            Damar &amp; Pais
+                        </span>
+                        .
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2 font-mono text-xs uppercase tracking-wider">
+                        <span class="border border-[#c8ff00]/50 bg-[#c8ff00]/10 px-3 py-1.5 text-[#c8ff00]">
+                            80% Saham Uhamka*
+                        </span>
+                        <span class="border border-[#eab308]/50 bg-[#eab308]/10 px-3 py-1.5 text-[#eab308]">
+                            Mapel Pak Zuhri Approved
+                        </span>
+                        <span class="border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-zinc-300">
+                            Mahasiswa + Mahasigma
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Highlight Quote Card -->
+                <div class="space-y-4 border-l-4 border-[#c8ff00] bg-zinc-950/80 p-6">
+                    <p class="font-mono text-xs uppercase tracking-widest text-zinc-500">
+                        Class Manifesto
+                    </p>
+                    <blockquote class="text-xl font-bold leading-snug text-white sm:text-2xl">
+                        “Masuk buat belajar Informatika, bertahan karena jokes
+                        kelas, ngopi bareng ambisi mahasigma.”
+                    </blockquote>
+                    <p class="font-mono text-xs text-zinc-400">
+                        *Disclaimer: klaim saham 80% berlaku penuh di dalam
+                        ruang imajinasi dan obrolan tongkrongan 1F.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Stats Strip -->
+            <section class="grid grid-cols-2 gap-4 border-y border-zinc-800/90 py-8 sm:grid-cols-4">
+                {stats.map((item) => (
+                    <div class="space-y-1 border-l border-zinc-800 pl-4">
+                        <p class="font-mono text-[11px] uppercase tracking-widest text-zinc-500">
+                            {item.label}
+                        </p>
+                        <p
+                            class={`text-2xl font-black tracking-tight sm:text-3xl ${item.accent}`}
+                        >
+                            {item.value}
+                        </p>
+                    </div>
+                ))}
+            </section>
+
+            <!-- 4 Core Pillars -->
+            <section class="space-y-8">
+                <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-widest text-[#c8ff00]">
+                            Core Foundation
+                        </p>
+                        <h2 class="mt-1 text-3xl font-black uppercase tracking-tight sm:text-5xl">
+                            Empat Pilar <span class="text-[#c8ff00]">1F</span>
+                        </h2>
+                    </div>
+                    <p class="max-w-md text-sm text-zinc-400">
+                        Fondasi kecil yang bikin suasana kelas 1F tetap
+                        hidup—dari karakter individu sampai rasa satu ruang.
+                    </p>
+                </div>
+
+                <div class="grid gap-6 md:grid-cols-2">
+                    {pillars.map((pillar) => (
+                        <article class="group flex flex-col justify-between rounded-lg border border-zinc-800 bg-zinc-950/70 p-6 transition-colors hover:border-zinc-600">
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span
+                                        class={`inline-block border border-dashed px-3 py-1 font-mono text-xs uppercase tracking-widest ${pillar.accent}`}
+                                    >
+                                        {pillar.code} · {pillar.title}
+                                    </span>
+                                </div>
+                                <p class="text-base font-medium leading-relaxed text-zinc-200">
+                                    {pillar.summary}
+                                </p>
+                            </div>
+                            <p class="mt-5 border-t border-zinc-900 pt-4 text-sm text-zinc-400">
+                                {pillar.detail}
+                            </p>
+                        </article>
+                    ))}
+                </div>
+            </section>
+
+            <!-- Inside Jokes, Academics & Culture with Filter -->
+            <section class="space-y-8" data-lore-section>
+                <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-widest text-[#a855f7]">
+                            Inside 1F · Notes &amp; Culture
+                        </p>
+                        <h2 class="mt-1 text-3xl font-black uppercase tracking-tight sm:text-5xl">
+                            Hal yang Bikin{" "}
+                            <span class="text-[#a855f7]">Kangen</span> Kelas
+                        </h2>
+                    </div>
+
+                    <!-- Category Filter Buttons -->
+                    <div class="flex flex-wrap gap-2 font-mono text-xs uppercase tracking-wider">
+                        {["All", "Academics", "Culture", "Lore"].map(
+                            (category, idx) => (
+                                <button
+                                    type="button"
+                                    data-filter-btn={category}
+                                    class={`rounded border px-3 py-1.5 transition-colors ${
+                                        idx === 0
+                                            ? "border-[#c8ff00] bg-[#c8ff00] font-bold text-black"
+                                            : "border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-600 hover:text-white"
+                                    }`}
+                                >
+                                    {category}
+                                </button>
+                            ),
+                        )}
+                    </div>
+                </div>
+
+                <div class="grid gap-6 md:grid-cols-2">
+                    {loreItems.map((item) => (
+                        <article
+                            data-lore-card
+                            data-category={item.tag}
+                            class="space-y-3 rounded-lg border border-zinc-800/90 bg-zinc-950/80 p-6"
+                        >
+                            <div class="flex items-center justify-between gap-2">
+                                <span
+                                    class={`rounded border px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider ${item.badgeColor}`}
+                                >
+                                    {item.tag}
+                                </span>
+                            </div>
+                            <h3 class="text-xl font-extrabold tracking-tight text-white">
+                                {item.title}
+                            </h3>
+                            <p class="text-sm leading-relaxed text-zinc-400">
+                                {item.body}
+                            </p>
+                        </article>
+                    ))}
+                </div>
+            </section>
+
+            <!-- Footer Callout -->
+            <section class="flex flex-col items-start justify-between gap-6 rounded-xl border border-zinc-800 bg-zinc-950 p-8 sm:flex-row sm:items-center">
+                <div class="space-y-1">
+                    <p class="font-mono text-xs uppercase tracking-widest text-[#c8ff00]">
+                        1F — Informatikacaww
+                    </p>
+                    <p class="text-lg font-bold text-white">
+                        Mahasiswa atau Mahasigma? Di 1F, jawabannya ya
+                        dua-duanya.
+                    </p>
+                </div>
+                <a
+                    href="/"
+                    class="inline-flex items-center gap-2 rounded border border-[#c8ff00] bg-[#c8ff00]/10 px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-widest text-[#c8ff00] transition-colors hover:bg-[#c8ff00] hover:text-black"
+                >
+                    Kembali ke Landing Page →
+                </a>
+            </section>
+        </main>
+
+        <script>
+            function setupLoreFilter() {
+                const buttons =
+                    document.querySelectorAll<HTMLButtonElement>(
+                        "[data-filter-btn]",
+                    );
+                const cards =
+                    document.querySelectorAll<HTMLElement>("[data-lore-card]");
+
+                if (!buttons.length || !cards.length) return;
+
+                buttons.forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const selected = btn.dataset.filterBtn || "All";
+
+                        buttons.forEach((b) => {
+                            const isActive = b.dataset.filterBtn === selected;
+                            b.className = isActive
+                                ? "rounded border px-3 py-1.5 transition-colors border-[#c8ff00] bg-[#c8ff00] font-bold text-black font-mono text-xs uppercase tracking-wider"
+                                : "rounded border px-3 py-1.5 transition-colors border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-600 hover:text-white font-mono text-xs uppercase tracking-wider";
+                        });
+
+                        cards.forEach((card) => {
+                            const category = card.dataset.category || "";
+                            const shouldShow =
+                                selected === "All" || category === selected;
+                            card.classList.toggle("hidden", !shouldShow);
+                        });
+                    });
+                });
+            }
+
+            setupLoreFilter();
+            document.addEventListener("astro:page-load", setupLoreFilter);
+        </script>
+    </body>
+</html>
