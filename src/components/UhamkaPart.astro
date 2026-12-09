@@ -1,0 +1,324 @@
+---
+interface Props {
+    imageSrc?: string;
+    imageAlt?: string;
+}
+
+const {
+    imageSrc = "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1920&q=85",
+    imageAlt = "Arsitektur modern kampus FTII UHAMKA",
+} = Astro.props;
+---
+
+<section
+    id="uhamka-part"
+    class="uhamka-zoom-section"
+    aria-label="FTII Teknik Informatika 1F The part of UHAMKA"
+>
+    <div class="uhamka-sticky-viewport">
+        <div class="uhamka-media-frame" data-zoom-frame>
+            <img
+                src={imageSrc}
+                alt={imageAlt}
+                class="uhamka-media-img"
+                loading="eager"
+                decoding="async"
+            />
+            <div class="uhamka-scrim" data-zoom-scrim aria-hidden="true"></div>
+
+            <div class="uhamka-reveal-content" data-zoom-content>
+                <p class="uhamka-eyebrow text-white">FTII</p>
+                <h2 class="uhamka-title text-white">Teknik Informatika — 1F</h2>
+                <p class="uhamka-subtitle text-white">The part of UHAMKA</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .uhamka-zoom-section {
+        position: relative;
+        width: 100%;
+        height: 240vh;
+        background-color: #090909;
+        overflow-x: clip;
+    }
+
+    .uhamka-sticky-viewport {
+        position: sticky;
+        top: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100vh;
+        overflow: clip;
+    }
+
+    .uhamka-media-frame {
+        position: relative;
+        width: 400px;
+        height: 200px;
+        max-width: 100vw;
+        max-height: 100vh;
+        border-radius: 12px;
+        overflow: hidden;
+        isolation: isolate;
+        will-change: width, height, border-radius;
+        transition: none;
+        transform-origin: center center;
+    }
+
+    .uhamka-media-img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        user-select: none;
+        -webkit-user-drag: none;
+    }
+
+    .uhamka-scrim {
+        position: absolute;
+        inset: 0;
+        background-color: rgba(9, 9, 9, 0.52);
+        opacity: 0;
+        z-index: 2;
+        transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+        pointer-events: none;
+    }
+
+    .uhamka-reveal-content {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65rem;
+
+        width: 100%;
+        height: 100%;
+        padding: 1.5rem;
+
+        text-align: center;
+        color: #ffffff;
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(24px);
+
+        transition:
+            opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+            transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
+            visibility 700ms;
+
+        pointer-events: none;
+    }
+
+    .uhamka-eyebrow {
+        margin: 0;
+        font-family:
+            ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+        font-weight: 600;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.85);
+    }
+
+    .uhamka-title {
+        margin: 0;
+        font-family:
+            ui-sans-serif,
+            system-ui,
+            -apple-system,
+            BlinkMacSystemFont,
+            "Segoe UI",
+            Roboto,
+            sans-serif;
+        font-size: clamp(2rem, 5.5vw, 4.5rem);
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        color: #ffffff;
+    }
+
+    .uhamka-subtitle {
+        margin: 0;
+        font-family:
+            ui-sans-serif,
+            system-ui,
+            -apple-system,
+            BlinkMacSystemFont,
+            "Segoe UI",
+            Roboto,
+            sans-serif;
+        font-size: clamp(1rem, 2.2vw, 1.5rem);
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* State when image reaches full viewport */
+    .uhamka-media-frame.is-revealed .uhamka-scrim {
+        opacity: 1;
+    }
+
+    .uhamka-media-frame.is-revealed .uhamka-reveal-content {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    /* Reduced motion accessibility */
+    @media (prefers-reduced-motion: reduce) {
+        .uhamka-zoom-section {
+            height: auto;
+            min-height: 100vh;
+        }
+
+        .uhamka-sticky-viewport {
+            position: relative;
+            height: 100vh;
+        }
+
+        .uhamka-media-frame {
+            width: 100vw !important;
+            height: 100vh !important;
+            border-radius: 0 !important;
+            will-change: auto;
+        }
+
+        .uhamka-scrim {
+            opacity: 1;
+            transition: none;
+        }
+
+        .uhamka-reveal-content {
+            opacity: 1;
+            transform: translateY(0);
+            transition: none;
+        }
+    }
+</style>
+
+<script>
+    (() => {
+        const INITIAL_W = 400;
+        const INITIAL_H = 200;
+        const INITIAL_RADIUS = 12;
+        const REVEAL_THRESHOLD = 0.78;
+
+        const prefersReducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+        );
+
+        function clamp(val: number, min: number, max: number): number {
+            return Math.min(Math.max(val, min), max);
+        }
+
+        function initUhamkaZoom(section: HTMLElement) {
+            const frame =
+                section.querySelector<HTMLElement>("[data-zoom-frame]");
+            if (!frame) return;
+
+            let rafId: number | null = null;
+            let isRevealed = false;
+
+            const applyFullState = () => {
+                frame.style.width = "100vw";
+                frame.style.height = "100vh";
+                frame.style.borderRadius = "0px";
+                if (!isRevealed) {
+                    isRevealed = true;
+                    frame.classList.add("is-revealed");
+                }
+            };
+
+            const updateFrame = () => {
+                rafId = null;
+
+                if (prefersReducedMotion.matches) {
+                    applyFullState();
+                    return;
+                }
+
+                const rect = section.getBoundingClientRect();
+                const viewportW = window.innerWidth;
+                const viewportH = window.innerHeight;
+                const scrollableDistance = Math.max(
+                    section.offsetHeight - viewportH,
+                    1,
+                );
+
+                // Progress 0 saat bagian atas section menyentuh top viewport, 1 saat mencapai akhir track
+                const scrolled = clamp(-rect.top, 0, scrollableDistance);
+                const progress = scrolled / scrollableDistance;
+
+                const startW = Math.min(INITIAL_W, viewportW);
+                const startH = Math.min(INITIAL_H, viewportH);
+
+                const currentW = startW + (viewportW - startW) * progress;
+                const currentH = startH + (viewportH - startH) * progress;
+                const currentRadius = INITIAL_RADIUS * (1 - progress);
+
+                frame.style.width = `${currentW}px`;
+                frame.style.height = `${currentH}px`;
+                frame.style.borderRadius = `${Math.max(0, currentRadius).toFixed(2)}px`;
+
+                const revealProgress = clamp((progress - 0.72) / 0.18, 0, 1);
+                const shouldReveal = revealProgress >= 1;
+                if (shouldReveal !== isRevealed) {
+                    isRevealed = shouldReveal;
+                    frame.classList.toggle("is-revealed", isRevealed);
+                }
+            };
+
+            const requestTick = () => {
+                if (rafId === null) {
+                    rafId = window.requestAnimationFrame(updateFrame);
+                }
+            };
+
+            window.addEventListener("scroll", requestTick, { passive: true });
+            window.addEventListener("resize", requestTick, { passive: true });
+            prefersReducedMotion.addEventListener("change", requestTick);
+
+            // Posisi awal saat halaman dimuat
+            updateFrame();
+
+            // Cleanup jika elemen dihapus / navigasi swap
+            const observer = new MutationObserver(() => {
+                if (!section.isConnected) {
+                    if (rafId !== null) {
+                        window.cancelAnimationFrame(rafId);
+                    }
+                    window.removeEventListener("scroll", requestTick);
+                    window.removeEventListener("resize", requestTick);
+                    prefersReducedMotion.removeEventListener(
+                        "change",
+                        requestTick,
+                    );
+                    observer.disconnect();
+                }
+            });
+
+            if (section.parentElement) {
+                observer.observe(section.parentElement, { childList: true });
+            }
+        }
+
+        function boot() {
+            document
+                .querySelectorAll<HTMLElement>("#uhamka-part")
+                .forEach((el) => initUhamkaZoom(el));
+        }
+
+        boot();
+        document.addEventListener("astro:page-load", boot);
+    })();
+</script>

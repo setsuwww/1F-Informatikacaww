@@ -1,0 +1,560 @@
+---
+// src/pages/1f-ikilohrek.astro
+import "../styles/global.css";
+import { members } from "../data/member";
+
+export const prerender = false;
+---
+
+<html lang="id" class="dark">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>1F — Access</title>
+    </head>
+    <body class="min-h-screen bg-[#090909] text-white antialiased selection:bg-[#c8ff00] selection:text-black">
+        <!-- Ambient Glow -->
+        <div class="pointer-events-none fixed inset-0 overflow-hidden">
+            <div class="absolute -right-24 top-10 h-80 w-80 rounded-full bg-[#a855f7]/20 blur-3xl"></div>
+            <div class="absolute -left-24 bottom-10 h-72 w-72 rounded-full bg-[#c8ff00]/10 blur-3xl"></div>
+        </div>
+
+        <!-- PASSWORD GATE (Tampil duluan saat mengakses /1f-ikilohrek) -->
+        <section
+            id="password-gate"
+            class="relative z-20 flex min-h-screen items-center justify-center px-6"
+        >
+            <div class="w-full max-w-md space-y-6 rounded-2xl border border-zinc-800 bg-zinc-950/95 p-8 shadow-2xl">
+                <div class="space-y-2">
+                    <p class="font-mono text-xs uppercase tracking-widest text-zinc-500">
+                        Verification Required
+                    </p>
+                    <h1 class="text-3xl font-black uppercase tracking-tight">
+                        Enter <span class="text-[#c8ff00]">Key.</span>
+                    </h1>
+                </div>
+
+                <form id="unlock-form" class="space-y-4">
+                    <input
+                        id="password-input"
+                        type="password"
+                        required
+                        autocomplete="off"
+                        placeholder="Password..."
+                        class="w-full rounded-lg border border-zinc-800 bg-[#090909] px-4 py-3 font-mono text-sm text-white placeholder-zinc-600 outline-none transition-colors focus:border-[#c8ff00]"
+                    />
+
+                    <p
+                        id="password-status"
+                        class="hidden rounded-lg border px-3.5 py-2.5 font-mono text-xs"
+                    ></p>
+
+                    <button
+                        id="unlock-btn"
+                        type="submit"
+                        class="w-full rounded-lg bg-[#c8ff00] py-3 font-mono text-xs font-black uppercase tracking-widest text-black transition-all hover:bg-[#d8ff4d] disabled:opacity-50"
+                    >
+                        Submit →
+                    </button>
+                </form>
+
+                <div class="border-t border-zinc-900 pt-4 text-center">
+                    <a
+                        href="/"
+                        class="font-mono text-xs uppercase tracking-wider text-zinc-500 transition-colors hover:text-zinc-300"
+                    >
+                        ← Home
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- DASHBOARD CONTENT (Dirender setelah password valid) -->
+        <main
+            id="dashboard-content"
+            class="relative z-10 mx-auto hidden max-w-7xl space-y-8 px-6 py-12"
+        >
+            <header class="flex flex-col justify-between gap-6 border-b border-zinc-800/90 pb-8 lg:flex-row lg:items-end">
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#a855f7]">
+                        <span class="h-2 w-2 rounded-full bg-[#c8ff00]"></span>
+                        <span>1F — Informatikacaww</span>
+                    </div>
+                    <h1 class="text-4xl font-black uppercase leading-none tracking-tighter sm:text-6xl">
+                        Pesan Masuk <span class="text-[#c8ff00]">1F.</span>
+                    </h1>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+                    <div class="rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-zinc-400">
+                        Total:{" "}
+                        <strong id="total-all-badge" class="text-white">
+                            0
+                        </strong>
+                    </div>
+                    <a
+                        href="/#message"
+                        class="rounded-lg border border-[#c8ff00] bg-[#c8ff00] px-4 py-2.5 font-black uppercase tracking-wider text-black transition-colors hover:bg-[#d8ff4d]"
+                    >
+                        + Kirim Pesan
+                    </a>
+                    <button
+                        id="lock-btn"
+                        type="button"
+                        class="rounded-lg border border-zinc-800 bg-zinc-950 px-4 py-2.5 uppercase tracking-wider text-zinc-400 transition-colors hover:border-zinc-600 hover:text-white"
+                    >
+                        Lock
+                    </button>
+                </div>
+            </header>
+
+            <div class="grid gap-8 lg:grid-cols-[310px_1fr] lg:items-start">
+                <!-- LEFT SIDEBAR -->
+                <aside class="space-y-3 rounded-2xl border border-zinc-800 bg-zinc-950/90 p-4 shadow-xl lg:sticky lg:top-6">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-xs font-bold uppercase tracking-widest text-zinc-300">
+                            Filter Penerima
+                        </span>
+                        <span
+                            id="active-filter-badge"
+                            class="max-w-[140px] truncate rounded border border-[#c8ff00]/40 bg-[#c8ff00]/10 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#c8ff00]"
+                        >
+                            Semua
+                        </span>
+                    </div>
+
+                    <input
+                        id="member-filter-search"
+                        type="search"
+                        placeholder="Cari nama atau @ig..."
+                        autocomplete="off"
+                        class="w-full rounded-lg border border-zinc-800 bg-[#090909] px-3.5 py-2.5 font-mono text-xs text-white placeholder-zinc-600 outline-none transition-colors focus:border-[#a855f7]"
+                    />
+
+                    <button
+                        type="button"
+                        data-recipient-filter="All"
+                        class="flex w-full items-center justify-between rounded-lg border border-[#c8ff00] bg-[#c8ff00]/15 px-3.5 py-2.5 text-left font-mono text-xs font-bold text-[#c8ff00] transition-all"
+                    >
+                        <span>Semua Pesan</span>
+                        <span
+                            data-count-for="All"
+                            class="rounded bg-black/40 px-2 py-0.5 text-[10px]"
+                        >
+                            0
+                        </span>
+                    </button>
+
+                    <div
+                        id="member-filter-list"
+                        class="max-h-[240px] space-y-1.5 overflow-y-auto pr-1 lg:max-h-[380px]"
+                    >
+                        {members.map((member) => (
+                            <button
+                                type="button"
+                                data-recipient-filter={member.name}
+                                data-member-search={`${member.name} ${member.ig}`.toLowerCase()}
+                                class="group flex w-full items-center justify-between gap-2 rounded-lg border border-zinc-800/90 bg-[#090909] px-3 py-2 text-left transition-all hover:border-zinc-700"
+                            >
+                                <div class="flex min-w-0 items-center gap-2.5">
+                                    <img
+                                        src={member.img}
+                                        alt={member.name}
+                                        loading="lazy"
+                                        class="h-7 w-7 shrink-0 rounded-full border border-zinc-700 object-cover"
+                                    />
+                                    <div class="min-w-0">
+                                        <p class="truncate font-mono text-xs font-semibold text-zinc-300 group-hover:text-white">
+                                            {member.name}
+                                        </p>
+                                        <p class="truncate font-mono text-[10px] text-zinc-500">
+                                            @{member.ig}
+                                        </p>
+                                    </div>
+                                </div>
+                                <span
+                                    data-count-for={member.name}
+                                    class="shrink-0 rounded bg-zinc-900 px-2 py-0.5 font-mono text-[10px] text-zinc-400"
+                                >
+                                    0
+                                </span>
+                            </button>
+                        ))}
+                    </div>
+
+                    <p
+                        id="no-member-filter-found"
+                        class="hidden py-3 text-center font-mono text-xs text-zinc-500"
+                    >
+                        Target tidak ditemukan.
+                    </p>
+                </aside>
+
+                <!-- RIGHT CONTENT -->
+                <section class="space-y-5">
+                    <div class="flex flex-col justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-950/75 p-4 sm:flex-row sm:items-center">
+                        <input
+                            id="message-keyword-search"
+                            type="search"
+                            placeholder="Cari isi pesan atau nama pengirim..."
+                            autocomplete="off"
+                            class="w-full rounded-lg border border-zinc-800 bg-[#090909] px-3.5 py-2 font-mono text-xs text-white placeholder-zinc-600 outline-none transition-colors focus:border-[#c8ff00] sm:max-w-xs"
+                        />
+                        <p
+                            id="message-counter"
+                            class="font-mono text-xs uppercase tracking-wider text-zinc-400"
+                        >
+                            Menampilkan: 0 Pesan
+                        </p>
+                    </div>
+
+                    <div
+                        id="messages-grid"
+                        class="grid gap-4 sm:grid-cols-2"
+                    ></div>
+
+                    <div
+                        id="empty-state"
+                        class="hidden rounded-2xl border border-dashed border-zinc-800 bg-zinc-950/50 py-16 text-center"
+                    >
+                        <p class="font-mono text-sm uppercase tracking-widest text-zinc-500">
+                            Belum ada pesan.
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <script
+            id="members-meta-json"
+            type="application/json"
+            set:html={JSON.stringify(members)}
+        ></script>
+
+        <script>
+            const STORAGE_MESSAGES_KEY = "1f_messages_data";
+
+            interface MemberMeta {
+                name: string;
+                ig: string;
+                img: string;
+                gender: "boys" | "girls";
+            }
+
+            interface MessageItem {
+                id: string;
+                from: string;
+                to: string;
+                message: string;
+                createdAt: string;
+            }
+
+            function escapeHTML(str: string): string {
+                return str
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+
+            function initPage() {
+                const gate = document.getElementById("password-gate");
+                const dashboard = document.getElementById("dashboard-content");
+                const unlockForm = document.getElementById(
+                    "unlock-form",
+                ) as HTMLFormElement | null;
+                const passInput = document.getElementById(
+                    "password-input",
+                ) as HTMLInputElement | null;
+                const passStatus = document.getElementById("password-status");
+                const unlockBtn = document.getElementById(
+                    "unlock-btn",
+                ) as HTMLButtonElement | null;
+                const lockBtn = document.getElementById("lock-btn");
+                const grid = document.getElementById("messages-grid");
+                const emptyState = document.getElementById("empty-state");
+                const counter = document.getElementById("message-counter");
+                const totalAllBadge =
+                    document.getElementById("total-all-badge");
+                const activeFilterBadge = document.getElementById(
+                    "active-filter-badge",
+                );
+                const memberSearchInput = document.getElementById(
+                    "member-filter-search",
+                ) as HTMLInputElement | null;
+                const messageSearchInput = document.getElementById(
+                    "message-keyword-search",
+                ) as HTMLInputElement | null;
+                const noMemberFound = document.getElementById(
+                    "no-member-filter-found",
+                );
+                const filterButtons = Array.from(
+                    document.querySelectorAll<HTMLButtonElement>(
+                        "[data-recipient-filter]",
+                    ),
+                );
+
+                const membersMetaEl =
+                    document.getElementById("members-meta-json");
+                const membersList: MemberMeta[] = membersMetaEl?.textContent
+                    ? JSON.parse(membersMetaEl.textContent)
+                    : [];
+                const memberMap = new Map<string, MemberMeta>(
+                    membersList.map((m) => [m.name.toLowerCase(), m]),
+                );
+
+                if (
+                    !gate ||
+                    !dashboard ||
+                    !unlockForm ||
+                    !passInput ||
+                    !passStatus ||
+                    !unlockBtn ||
+                    !grid ||
+                    !emptyState ||
+                    !counter
+                )
+                    return;
+
+                let activeFilter = "All";
+                let keywordQuery = "";
+
+                const setGateStatus = (
+                    text: string,
+                    state: "wait" | "error",
+                ) => {
+                    passStatus.classList.remove("hidden");
+                    passStatus.textContent = text;
+                    passStatus.className =
+                        state === "wait"
+                            ? "rounded-lg border border-[#c8ff00]/50 bg-[#c8ff00]/10 px-3.5 py-2.5 font-mono text-xs text-[#c8ff00]"
+                            : "rounded-lg border border-rose-500/50 bg-rose-500/10 px-3.5 py-2.5 font-mono text-xs text-rose-400";
+                };
+
+                const getMessages = (): MessageItem[] => {
+                    const raw = localStorage.getItem(STORAGE_MESSAGES_KEY);
+                    if (!raw) return [];
+                    try {
+                        return JSON.parse(raw);
+                    } catch {
+                        return [];
+                    }
+                };
+
+                const updateSidebarCounts = (messages: MessageItem[]) => {
+                    if (totalAllBadge)
+                        totalAllBadge.textContent = String(messages.length);
+
+                    const countMap = new Map<string, number>();
+                    for (const msg of messages) {
+                        const key = msg.to.toLowerCase();
+                        countMap.set(key, (countMap.get(key) || 0) + 1);
+                    }
+
+                    document
+                        .querySelectorAll<HTMLElement>("[data-count-for]")
+                        .forEach((badge) => {
+                            const target = badge.dataset.countFor || "";
+                            badge.textContent =
+                                target === "All"
+                                    ? String(messages.length)
+                                    : String(
+                                          countMap.get(target.toLowerCase()) ||
+                                              0,
+                                      );
+                        });
+                };
+
+                const updateFilterButtonsUI = () => {
+                    if (activeFilterBadge) {
+                        activeFilterBadge.textContent =
+                            activeFilter === "All" ? "Semua" : activeFilter;
+                    }
+
+                    filterButtons.forEach((btn) => {
+                        const target = btn.dataset.recipientFilter || "All";
+                        const isActive = target === activeFilter;
+
+                        if (target === "All") {
+                            btn.className = isActive
+                                ? "flex w-full items-center justify-between rounded-lg border border-[#c8ff00] bg-[#c8ff00]/15 px-3.5 py-2.5 text-left font-mono text-xs font-bold text-[#c8ff00] transition-all"
+                                : "flex w-full items-center justify-between rounded-lg border border-zinc-800/90 bg-[#090909] px-3.5 py-2.5 text-left font-mono text-xs font-semibold text-zinc-400 transition-all hover:border-zinc-700 hover:text-white";
+                        } else {
+                            const nameEl = btn.querySelector("p");
+                            if (isActive) {
+                                btn.className =
+                                    "group flex w-full items-center justify-between gap-2 rounded-lg border border-[#c8ff00] bg-[#c8ff00]/12 px-3 py-2 text-left transition-all";
+                                if (nameEl)
+                                    nameEl.className =
+                                        "truncate font-mono text-xs font-bold text-[#c8ff00]";
+                            } else {
+                                btn.className =
+                                    "group flex w-full items-center justify-between gap-2 rounded-lg border border-zinc-800/90 bg-[#090909] px-3 py-2 text-left transition-all hover:border-zinc-700";
+                                if (nameEl)
+                                    nameEl.className =
+                                        "truncate font-mono text-xs font-semibold text-zinc-300 group-hover:text-white";
+                            }
+                        }
+                    });
+                };
+
+                const renderMessages = () => {
+                    const allMessages = getMessages();
+                    updateSidebarCounts(allMessages);
+
+                    const filtered = allMessages.filter((m) => {
+                        const matchRecipient =
+                            activeFilter === "All" ||
+                            m.to.toLowerCase() === activeFilter.toLowerCase();
+                        const matchKeyword =
+                            !keywordQuery ||
+                            m.from.toLowerCase().includes(keywordQuery) ||
+                            m.to.toLowerCase().includes(keywordQuery) ||
+                            m.message.toLowerCase().includes(keywordQuery);
+                        return matchRecipient && matchKeyword;
+                    });
+
+                    counter.textContent = `Menampilkan: ${filtered.length} Pesan`;
+
+                    if (filtered.length === 0) {
+                        grid.innerHTML = "";
+                        emptyState.classList.remove("hidden");
+                        return;
+                    }
+
+                    emptyState.classList.add("hidden");
+                    grid.innerHTML = filtered
+                        .map((item) => {
+                            const memberInfo = memberMap.get(
+                                item.to.toLowerCase(),
+                            );
+                            const isGirls = memberInfo?.gender === "girls";
+                            const badgeClass = isGirls
+                                ? "border-[#a855f7]/50 bg-[#a855f7]/15 text-[#a855f7]"
+                                : "border-[#c8ff00]/50 bg-[#c8ff00]/10 text-[#c8ff00]";
+                            const avatarSrc =
+                                memberInfo?.img || "/members/a.jpg";
+
+                            return `
+                                <article class="group flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-zinc-950/90 p-5 shadow-lg transition-all hover:border-zinc-600">
+                                    <div class="space-y-4">
+                                        <div class="flex items-center justify-between gap-3 border-b border-zinc-900 pb-3.5">
+                                            <div class="flex min-w-0 items-center gap-2.5">
+                                                <img
+                                                    src="${escapeHTML(avatarSrc)}"
+                                                    alt="${escapeHTML(item.to)}"
+                                                    class="h-8 w-8 shrink-0 rounded-full border border-zinc-700 object-cover"
+                                                />
+                                                <div class="min-w-0 font-mono text-xs">
+                                                    <p class="truncate text-zinc-400">
+                                                        From <strong class="text-white">${escapeHTML(item.from)}</strong>
+                                                    </p>
+                                                    <p class="truncate text-[11px] font-bold text-[#eab308]">
+                                                        To ${escapeHTML(item.to)}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <span class="shrink-0 rounded border px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${badgeClass}">
+                                                1F
+                                            </span>
+                                        </div>
+                                        <p class="whitespace-pre-line text-sm leading-relaxed text-zinc-200">
+                                            “${escapeHTML(item.message)}”
+                                        </p>
+                                    </div>
+                                    <div class="mt-5 flex items-center justify-between border-t border-zinc-900/80 pt-3 font-mono text-[11px] text-zinc-500">
+                                        <span>${escapeHTML(item.createdAt)}</span>
+                                        <span class="text-zinc-600">LOG // OK</span>
+                                    </div>
+                                </article>
+                            `;
+                        })
+                        .join("");
+                };
+
+                unlockForm.addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    unlockBtn.disabled = true;
+
+                    try {
+                        const res = await fetch("/api/unlock-1f", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ password: passInput.value }),
+                        });
+
+                        if (res.ok) {
+                            setGateStatus("Tunggu!, render dashboard", "wait");
+                            updateFilterButtonsUI();
+                            renderMessages();
+                            setTimeout(() => {
+                                gate.classList.add("hidden");
+                                dashboard.classList.remove("hidden");
+                            }, 550);
+                            return;
+                        }
+
+                        setGateStatus(
+                            "Gagal! anda bukan anak 1F, Get out",
+                            "error",
+                        );
+                        passInput.value = "";
+                        passInput.focus();
+                        unlockBtn.disabled = false;
+                    } catch {
+                        setGateStatus(
+                            "Gagal! anda bukan anak 1F, Get out",
+                            "error",
+                        );
+                        passInput.focus();
+                        unlockBtn.disabled = false;
+                    }
+                });
+
+                lockBtn?.addEventListener("click", async () => {
+                    await fetch("/api/unlock-1f", { method: "DELETE" });
+                    passStatus.classList.add("hidden");
+                    passInput.value = "";
+                    dashboard.classList.add("hidden");
+                    gate.classList.remove("hidden");
+                });
+
+                filterButtons.forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        activeFilter = btn.dataset.recipientFilter || "All";
+                        updateFilterButtonsUI();
+                        renderMessages();
+                    });
+                });
+
+                memberSearchInput?.addEventListener("input", () => {
+                    const q = memberSearchInput.value.trim().toLowerCase();
+                    let visible = 0;
+
+                    filterButtons.forEach((btn) => {
+                        const target = btn.dataset.recipientFilter || "All";
+                        if (target === "All") return;
+
+                        const searchable = btn.dataset.memberSearch || "";
+                        const match = searchable.includes(q);
+                        btn.classList.toggle("hidden", !match);
+                        if (match) visible++;
+                    });
+
+                    noMemberFound?.classList.toggle("hidden", visible > 0);
+                });
+
+                messageSearchInput?.addEventListener("input", () => {
+                    keywordQuery = messageSearchInput.value
+                        .trim()
+                        .toLowerCase();
+                    renderMessages();
+                });
+            }
+
+            initPage();
+            document.addEventListener("astro:page-load", initPage);
+        </script>
+    </body>
+</html>

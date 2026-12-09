@@ -1,0 +1,496 @@
+---
+// src/components/send-message.astro
+import { members } from "../data/member";
+
+const defaultMember = members[0] ?? {
+    name: "Katir - Rifqi Ibrahim",
+    nim: "1234567890",
+    ig: "kattiirrxml",
+    img: "/members/a.avif",
+    artist: "",
+    song: "",
+    quote: "",
+    gender: "boys" as const,
+};
+---
+
+<section
+    id="message"
+    class="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-6 py-16"
+>
+    <!-- Top Back Link -->
+    <div class="mb-6 flex items-center justify-between">
+        <a
+            href="/"
+            class="font-mono text-xs uppercase tracking-widest text-zinc-400 transition-colors hover:text-[#c8ff00]"
+        >
+            ← Home
+        </a>
+        <span class="font-mono text-[11px] uppercase tracking-widest text-zinc-600">
+            1F // DIRECT_TRANSMISSION
+        </span>
+    </div>
+
+    <!-- Section Title -->
+    <div class="mb-8 space-y-2">
+        <p class="font-mono text-xs uppercase tracking-widest text-[#eab308]">
+            1F · Secret Transmission
+        </p>
+        <h1 class="text-4xl font-black uppercase leading-none tracking-tighter text-white sm:text-5xl">
+            Kirim Pesan <span class="text-neon-green">Rahasia.</span>
+        </h1>
+        <p class="text-sm text-zinc-400">
+            Pilih target di sidebar kiri, lalu tulis pesanmu. Setiap perangkat
+            punya batas <strong class="text-white">2x pengiriman</strong>.
+        </p>
+    </div>
+
+    <!-- MINI-DASHBOARD CONTAINER -->
+    <form
+        id="message-form"
+        class="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950/90 shadow-2xl"
+    >
+        <!-- TOP DASHBOARD HEADER: Active Selected Target + Quota -->
+        <header class="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800/90 bg-[#090909]/90 px-5 py-4">
+            <div class="flex min-w-0 items-center gap-3.5">
+                <div class="relative shrink-0">
+                    <img
+                        id="header-target-img"
+                        src={defaultMember.img}
+                        alt={defaultMember.name}
+                        class="h-11 w-11 rounded-full border-2 border-[#c8ff00] object-cover"
+                    />
+                    <span class="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#090909] bg-[#c8ff00]"></span>
+                </div>
+
+                <div class="min-w-0">
+                    <h2
+                        id="header-target-name"
+                        class="truncate font-mono text-sm tracking-tight font-bold text-white sm:text-base"
+                    >
+                        {defaultMember.name}
+                    </h2>
+                    <p
+                        id="header-target-ig"
+                        class="truncate font-mono text-xs text-sky-400"
+                    >
+                        @{defaultMember.ig}
+                    </p>
+                </div>
+            </div>
+
+            <!-- Quota Pill in Header -->
+            <div class="flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-2.5 font-mono text-xs">
+                <span class="uppercase tracking-wider text-zinc-500">
+                    Kuota Device:
+                </span>
+                <span id="quota-badge" class="font-bold text-[#c8ff00]">
+                    2 / 2 Tersisa
+                </span>
+            </div>
+        </header>
+
+        <!-- BODY GRID: Left Sidebar + Right Form Content -->
+        <div class="grid lg:grid-cols-[310px_1fr]">
+            <!-- LEFT SIDEBAR: Search + Scrollable User List -->
+            <aside class="flex flex-col border-b border-zinc-800/90 bg-[#070707] p-4 lg:border-b-0 lg:border-r">
+                <div class="mb-3 flex items-center justify-between">
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+                        Daftar Target ({members.length})
+                    </span>
+                    <span class="font-mono text-[10px] text-zinc-600">
+                        1F ROSTER
+                    </span>
+                </div>
+
+                <!-- Search Input -->
+                <div class="mb-3">
+                    <input
+                        id="user-search"
+                        type="search"
+                        placeholder="Cari nama atau @ig..."
+                        autocomplete="off"
+                        class="w-full rounded-lg border border-zinc-800 bg-[#0d0d0d] px-3.5 py-2 font-mono text-xs text-white placeholder-zinc-600 outline-none transition-colors focus:border-[#a855f7]"
+                    />
+                </div>
+
+                <!-- Scrollable User List -->
+                <div
+                    id="user-list"
+                    role="radiogroup"
+                    aria-label="Daftar Penerima Pesan"
+                    class="max-h-[215px] space-y-1.5 overflow-y-auto pr-1 lg:max-h-[340px]"
+                >
+                    {members.map((member, index) => (
+                        <label
+                            data-user-item
+                            data-username={`${member.name} ${member.ig}`.toLowerCase()}
+                            data-name={member.name}
+                            data-ig={member.ig}
+                            data-img={member.img}
+                            data-gender={member.gender}
+                            class="group flex cursor-pointer items-center justify-between gap-2 rounded-lg border border-zinc-800/80 bg-[#0d0d0d] px-3 py-2 transition-all hover:border-zinc-700"
+                        >
+                            <div class="flex min-w-0 items-center gap-2.5">
+                                <input
+                                    type="radio"
+                                    name="recipient"
+                                    value={member.name}
+                                    checked={index === 0}
+                                    class="peer sr-only"
+                                />
+                                <img
+                                    src={member.img}
+                                    alt={member.name}
+                                    loading="lazy"
+                                    class="h-7 w-7 shrink-0 rounded-full border border-zinc-700 object-cover"
+                                />
+                                <div class="min-w-0">
+                                    <p class="truncate font-mono text-xs font-semibold text-zinc-300 transition-colors group-hover:text-white">
+                                        {member.name}
+                                    </p>
+                                    <p class="truncate font-mono text-[10px] text-zinc-500">
+                                        @{member.ig}
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="shrink-0 rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-zinc-500">
+                                {member.gender}
+                            </span>
+                        </label>
+                    ))}
+                </div>
+
+                <p
+                    id="no-user-found"
+                    class="hidden py-6 text-center font-mono text-xs text-zinc-500"
+                >
+                    Target tidak ditemukan.
+                </p>
+            </aside>
+
+            <!-- RIGHT MAIN CONTENT: Form Composer -->
+            <div class="flex flex-col justify-between space-y-5 p-6">
+                <div class="space-y-5">
+                    <!-- Nama Pengirim -->
+                    <div class="space-y-2">
+                        <label
+                            for="sender"
+                            class="block font-mono text-xs uppercase tracking-widest text-zinc-300"
+                        >
+                            Dari (Nama / Alias)
+                        </label>
+                        <input
+                            id="sender"
+                            name="sender"
+                            type="text"
+                            required
+                            maxlength="30"
+                            placeholder="Masukkan namamu atau alias..."
+                            class="w-full rounded-lg border border-zinc-800 bg-[#090909] px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors focus:border-[#c8ff00]"
+                        />
+                    </div>
+
+                    <!-- Isi Pesan -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label
+                                for="content"
+                                class="block font-mono text-xs uppercase tracking-widest text-zinc-300"
+                            >
+                                Isi Pesan
+                            </label>
+                            <span
+                                id="char-count"
+                                class="font-mono text-[11px] text-zinc-500"
+                            >
+                                0 / 280
+                            </span>
+                        </div>
+                        <textarea
+                            id="content"
+                            name="content"
+                            rows="6"
+                            required
+                            maxlength="280"
+                            placeholder="Tulis pesanmu di sini..."
+                            class="w-full resize-none rounded-lg border border-zinc-800 bg-[#090909] px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors focus:border-[#c8ff00]"
+                        ></textarea>
+                    </div>
+                </div>
+
+                <div class="space-y-4 pt-1">
+                    <!-- Status Feedback -->
+                    <div
+                        id="status-box"
+                        class="hidden rounded-lg border px-4 py-3 font-mono text-xs"
+                    ></div>
+
+                    <!-- Submit Button -->
+                    <button
+                        id="submit-btn"
+                        type="submit"
+                        class="w-full rounded-lg border border-[#c8ff00] bg-[#c8ff00] py-3.5 font-mono text-xs font-black uppercase tracking-widest text-black transition-all hover:bg-[#d8ff4d] disabled:cursor-not-allowed disabled:border-zinc-800 disabled:bg-zinc-900 disabled:text-zinc-600"
+                    >
+                        Kirim Pesan ke {defaultMember.name} →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</section>
+
+<script>
+    const STORAGE_MESSAGES_KEY = "1f_messages_data";
+    const STORAGE_COUNT_KEY = "1f_messages_sent_count";
+    const MAX_SEND = 2;
+
+    interface MessageItem {
+        id: string;
+        from: string;
+        to: string;
+        message: string;
+        createdAt: string;
+    }
+
+    function initSendMessage() {
+        const form = document.getElementById(
+            "message-form",
+        ) as HTMLFormElement | null;
+        const senderInput = document.getElementById(
+            "sender",
+        ) as HTMLInputElement | null;
+        const contentInput = document.getElementById(
+            "content",
+        ) as HTMLTextAreaElement | null;
+        const searchInput = document.getElementById(
+            "user-search",
+        ) as HTMLInputElement | null;
+        const charCount = document.getElementById("char-count");
+        const quotaBadge = document.getElementById("quota-badge");
+        const submitBtn = document.getElementById(
+            "submit-btn",
+        ) as HTMLButtonElement | null;
+        const statusBox = document.getElementById("status-box");
+        const noUserFound = document.getElementById("no-user-found");
+
+        // Header elements
+        const headerImg = document.getElementById(
+            "header-target-img",
+        ) as HTMLImageElement | null;
+        const headerName = document.getElementById("header-target-name");
+        const headerIg = document.getElementById("header-target-ig");
+        const headerGender = document.getElementById("header-target-gender");
+
+        const userItems = Array.from(
+            document.querySelectorAll<HTMLElement>("[data-user-item]"),
+        );
+        const radioInputs = Array.from(
+            document.querySelectorAll<HTMLInputElement>(
+                'input[name="recipient"]',
+            ),
+        );
+
+        if (
+            !form ||
+            !senderInput ||
+            !contentInput ||
+            !quotaBadge ||
+            !submitBtn ||
+            !statusBox
+        )
+            return;
+
+        const getSentCount = () =>
+            Number(localStorage.getItem(STORAGE_COUNT_KEY) || "0");
+
+        const getSelectedRecipient = () =>
+            radioInputs.find((r) => r.checked)?.value ||
+            radioInputs[0]?.value ||
+            "";
+
+        const showStatus = (text: string, type: "success" | "error") => {
+            statusBox.classList.remove("hidden");
+            statusBox.textContent = text;
+            statusBox.className =
+                type === "success"
+                    ? "rounded-lg border border-[#c8ff00]/50 bg-[#c8ff00]/10 px-4 py-3 font-mono text-xs text-[#c8ff00]"
+                    : "rounded-lg border border-rose-500/50 bg-rose-500/10 px-4 py-3 font-mono text-xs text-rose-400";
+        };
+
+        const syncSelectedUserUI = () => {
+            const current = getSelectedRecipient();
+
+            userItems.forEach((item) => {
+                const radio = item.querySelector<HTMLInputElement>(
+                    'input[name="recipient"]',
+                );
+                const nameText = item.querySelector("p");
+                const isSelected = radio?.value === current;
+
+                if (isSelected) {
+                    item.className =
+                        "group flex cursor-pointer items-center justify-between gap-2 rounded-lg border border-[#c8ff00] bg-[#c8ff00]/12 px-3 py-2 transition-all";
+                    if (nameText) {
+                        nameText.className =
+                            "truncate font-mono text-xs font-bold text-[#c8ff00] transition-colors";
+                    }
+
+                    // Sync Mini-Dashboard Header
+                    const targetName = item.dataset.name || current;
+                    const targetIg = item.dataset.ig || "";
+                    const targetImg = item.dataset.img || "/members/a.jpg";
+                    const targetGender = item.dataset.gender || "boys";
+
+                    if (headerName) headerName.textContent = targetName;
+                    if (headerIg) headerIg.textContent = `@${targetIg}`;
+                    if (headerImg) {
+                        headerImg.src = targetImg;
+                        headerImg.alt = targetName;
+                    }
+                    if (headerGender) {
+                        headerGender.textContent = targetGender;
+                        headerGender.className =
+                            targetGender === "girls"
+                                ? "rounded border border-[#a855f7]/40 bg-[#a855f7]/15 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#a855f7]"
+                                : "rounded border border-[#c8ff00]/30 bg-[#c8ff00]/10 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#c8ff00]";
+                    }
+
+                    if (getSentCount() < MAX_SEND) {
+                        submitBtn.textContent = `Kirim Pesan ke ${targetName} →`;
+                    }
+                } else {
+                    item.className =
+                        "group flex cursor-pointer items-center justify-between gap-2 rounded-lg border border-zinc-800/80 bg-[#0d0d0d] px-3 py-2 transition-all hover:border-zinc-700";
+                    if (nameText) {
+                        nameText.className =
+                            "truncate font-mono text-xs font-semibold text-zinc-300 transition-colors group-hover:text-white";
+                    }
+                }
+            });
+        };
+
+        radioInputs.forEach((radio) => {
+            radio.addEventListener("change", syncSelectedUserUI);
+        });
+
+        searchInput?.addEventListener("input", () => {
+            const query = searchInput.value.trim().toLowerCase();
+            let visibleCount = 0;
+
+            userItems.forEach((item) => {
+                const username = item.dataset.username || "";
+                const matches = username.includes(query);
+                item.classList.toggle("hidden", !matches);
+                if (matches) visibleCount++;
+            });
+
+            noUserFound?.classList.toggle("hidden", visibleCount > 0);
+        });
+
+        const updateQuotaUI = (notifyLimit = false) => {
+            const sent = getSentCount();
+            const remaining = Math.max(0, MAX_SEND - sent);
+            quotaBadge.textContent = `${remaining} / ${MAX_SEND} Tersisa`;
+
+            if (remaining <= 0) {
+                quotaBadge.className = "font-bold text-rose-500";
+                submitBtn.disabled = true;
+                submitBtn.textContent = "Limit Tercapai";
+                if (notifyLimit) {
+                    showStatus(
+                        "Anda sudah mengirim pesan 2x di device ini",
+                        "error",
+                    );
+                }
+            } else {
+                quotaBadge.className = "font-bold text-[#c8ff00]";
+                submitBtn.disabled = false;
+                submitBtn.textContent = `Kirim Pesan ke ${getSelectedRecipient()} →`;
+            }
+        };
+
+        contentInput.addEventListener("input", () => {
+            if (charCount) {
+                charCount.textContent = `${contentInput.value.length} / 280`;
+            }
+        });
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            if (navigator.onLine === false) {
+                showStatus("Gagal! coba ulang dan cek koneksi anda", "error");
+                return;
+            }
+
+            const currentCount = getSentCount();
+            if (currentCount >= MAX_SEND) {
+                updateQuotaUI(true);
+                return;
+            }
+
+            const formData = new FormData(form);
+            const from = String(formData.get("sender") || "").trim();
+            const to = String(
+                formData.get("recipient") || getSelectedRecipient(),
+            ).trim();
+            const message = String(formData.get("content") || "").trim();
+
+            if (!from || !to || !message) {
+                showStatus("Gagal! coba ulang dan cek koneksi anda", "error");
+                return;
+            }
+
+            try {
+                const existingRaw = localStorage.getItem(STORAGE_MESSAGES_KEY);
+                const existingMessages: MessageItem[] = existingRaw
+                    ? JSON.parse(existingRaw)
+                    : [];
+
+                const newEntry: MessageItem = {
+                    id: crypto.randomUUID(),
+                    from,
+                    to,
+                    message,
+                    createdAt: new Date().toLocaleString("id-ID", {
+                        day: "2-digit",
+                        month: "short",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                    }),
+                };
+
+                existingMessages.unshift(newEntry);
+                localStorage.setItem(
+                    STORAGE_MESSAGES_KEY,
+                    JSON.stringify(existingMessages),
+                );
+                localStorage.setItem(
+                    STORAGE_COUNT_KEY,
+                    String(currentCount + 1),
+                );
+
+                const keepRecipient = to;
+                form.reset();
+                const targetRadio = radioInputs.find(
+                    (r) => r.value === keepRecipient,
+                );
+                if (targetRadio) targetRadio.checked = true;
+
+                syncSelectedUserUI();
+                if (charCount) charCount.textContent = "0 / 280";
+                updateQuotaUI(false);
+                showStatus(`Berhasil! dari ${from} untuk ${to}`, "success");
+            } catch {
+                showStatus("Gagal! coba ulang dan cek koneksi anda", "error");
+            }
+        });
+
+        syncSelectedUserUI();
+        updateQuotaUI(getSentCount() >= MAX_SEND);
+    }
+
+    initSendMessage();
+    document.addEventListener("astro:page-load", initSendMessage);
+</script>
