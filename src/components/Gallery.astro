@@ -4,49 +4,49 @@ import Navbar from "../components/Navbar.astro";
 const posts = [
     {
         id: 1,
-        src: "/gallery/1.jpeg",
+        src: "/gallery/1.avif",
         caption: "Photobooth",
         author: "kattirrxml",
         tall: true,
     },
     {
         id: 2,
-        src: "/gallery/3.jpeg",
+        src: "/gallery/3.avif",
         caption: "Midnight commit",
         author: "kattirrxml",
         tall: false,
     },
     {
         id: 3,
-        src: "/gallery/2.jpeg",
+        src: "/gallery/2.avif",
         caption: "Class frequency",
         author: "kattirrxml",
         tall: false,
     },
     {
         id: 4,
-        src: "/gallery/4.jpeg",
+        src: "/gallery/4.avif",
         caption: "Stickers everywhere",
         author: "kattirrxml",
         tall: true,
     },
     {
         id: 5,
-        src: "/gallery/5.jpeg",
+        src: "/gallery/5.avif",
         caption: "One room, many minds",
         author: "syalwaanr",
         tall: false,
     },
     {
         id: 6,
-        src: "/gallery/6.jpeg",
+        src: "/gallery/6.avif",
         caption: "Neon nights",
         author: "syalwaanr",
         tall: true,
     },
     {
         id: 7,
-        src: "/gallery/7.jpeg",
+        src: "/gallery/7.avif",
         caption: "Neon nights",
         author: "syalwaanr",
         tall: true,
@@ -54,466 +54,443 @@ const posts = [
 ];
 ---
 
-<html lang="id">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width" />
-        <title>Gallery · 1F Informatikacaww</title>
-    </head>
+<main class="px-4 pb-24 pt-24 sm:px-6">
+    <header class="gallery-header mb-12">
+        <p class="font-mono text-xs uppercase tracking-[0.4em] text-neon-violet">
+            Gallery
+        </p>
 
-    <body class="min-h-screen bg-void text-white antialiased">
-        <Navbar />
+        <h1 class="mt-2 text-4xl font-black text-white uppercase tracking-tighter sm:text-6xl">
+            Our Photo <span class="text-neon-green">board.</span>
+        </h1>
 
-        <main class="px-4 pb-24 pt-24 sm:px-6">
-            <header class="gallery-header mb-12">
-                <p class="font-mono text-xs uppercase tracking-[0.4em] text-neon-violet">
-                    Gallery
-                </p>
+        <p class="mx-auto mt-3 max-w-md font-mono text-sm text-zinc-500">
+            The memories we made together.
+        </p>
+    </header>
 
-                <h1 class="mt-2 text-4xl font-black text-white uppercase tracking-tighter sm:text-6xl">
-                    Our Photo <span class="text-neon-green">board.</span>
-                </h1>
-
-                <p class="mx-auto mt-3 max-w-md font-mono text-sm text-zinc-500">
-                    The memories we made together.
-                </p>
-            </header>
-
-            <section class="gallery-wrapper">
-                <div class="gallery-grid">
-                    {posts.map((p) => (
-                        <article
-                            class={`gallery-card ${p.tall ? "tall" : "square"}`}
-                            data-src={p.src}
-                            data-caption={p.caption}
-                            data-author={p.author}
-                        >
-                            <div class="gallery-media">
-                                <img
-                                    src={p.src}
-                                    alt={p.caption}
-                                    class="gallery-image"
-                                    loading="lazy"
-                                    decoding="async"
-                                />
-
-                                <span class="gallery-tag">1F</span>
-
-                                <div class="gallery-caption">
-                                    <div>
-                                        <p>{p.caption}</p>
-                                        <span>@{p.author}</span>
-                                    </div>
-
-                                    <button
-                                        type="button"
-                                        class="detail-button"
-                                        aria-label={`View detail ${p.caption}`}
-                                    >
-                                        View detail ↗
-                                    </button>
-                                </div>
-                            </div>
-                        </article>
-                    ))}
-                </div>
-            </section>
-        </main>
-
-        <!-- Image detail modal -->
-        <dialog id="image-modal" class="image-modal">
-            <div class="modal-content">
-                <button
-                    type="button"
-                    class="modal-close"
-                    id="modal-close"
-                    aria-label="Close modal"
+    <section id="gallery" class="gallery-wrapper">
+        <div class="gallery-grid">
+            {posts.map((p) => (
+                <article
+                    class={`gallery-card ${p.tall ? "tall" : "square"}`}
+                    data-src={p.src}
+                    data-caption={p.caption}
+                    data-author={p.author}
                 >
-                    ✕
-                </button>
+                    <div class="gallery-media">
+                        <img
+                            src={p.src}
+                            alt={p.caption}
+                            class="gallery-image"
+                            loading="lazy"
+                            decoding="async"
+                        />
 
-                <div class="modal-image-wrapper">
-                    <img id="modal-image" src="" alt="" />
-                </div>
+                        <span class="gallery-tag">1F</span>
 
-                <div class="modal-info">
-                    <div>
-                        <h2 id="modal-caption"></h2>
-                        <p id="modal-author"></p>
+                        <div class="gallery-caption">
+                            <div>
+                                <p>{p.caption}</p>
+                                <span>@{p.author}</span>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="detail-button"
+                                aria-label={`View detail ${p.caption}`}
+                            >
+                                View detail ↗
+                            </button>
+                        </div>
                     </div>
+                </article>
+            ))}
+        </div>
+    </section>
+</main>
 
-                    <a
-                        id="modal-download"
-                        href="#"
-                        download
-                        class="download-button"
-                    >
-                        ↓ Save Image
-                    </a>
-                </div>
+<!-- Image detail modal -->
+<dialog id="image-modal" class="image-modal">
+    <div class="modal-content">
+        <button
+            type="button"
+            class="modal-close"
+            id="modal-close"
+            aria-label="Close modal"
+        >
+            ✕
+        </button>
+
+        <div class="modal-image-wrapper">
+            <img id="modal-image" src="" alt="" />
+        </div>
+
+        <div class="modal-info">
+            <div>
+                <h2 id="modal-caption"></h2>
+                <p id="modal-author"></p>
             </div>
-        </dialog>
-    </body>
 
-    <style>
-        .gallery-header {
-            max-width: 1200px;
-            margin-inline: auto;
-            text-align: center;
+            <a id="modal-download" href="#" download class="download-button">
+                ↓ Save Image
+            </a>
+        </div>
+    </div>
+</dialog>
+
+<style>
+    .gallery-header {
+        max-width: 1200px;
+        margin-inline: auto;
+        text-align: center;
+    }
+
+    .gallery-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 1000px;
+        margin-inline: auto;
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-rows: clamp(65px, 8vw, 100px);
+        grid-auto-flow: dense;
+        gap: 10px;
+    }
+
+    .gallery-card {
+        min-width: 0;
+        position: relative;
+        overflow: hidden;
+        background: #111;
+        border: 1px solid rgb(255 255 255 / 10%);
+    }
+
+    .gallery-card.square {
+        grid-column: span 1;
+        grid-row: span 2;
+    }
+
+    .gallery-card.tall {
+        grid-column: span 1;
+        grid-row: span 3;
+    }
+
+    .gallery-media {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .gallery-image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        filter: grayscale(100%);
+        transition:
+            filter 400ms ease,
+            transform 600ms ease;
+    }
+
+    .gallery-card:hover .gallery-image {
+        filter: grayscale(0%);
+        transform: scale(1.04);
+    }
+
+    .gallery-tag {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        padding: 3px 8px;
+        background: #b6ff00;
+        color: #090909;
+        font-size: 10px;
+        font-weight: 900;
+        transform: rotate(-4deg);
+    }
+
+    .gallery-caption {
+        position: absolute;
+        inset: auto 0 0;
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 35px 12px 12px;
+        background: linear-gradient(transparent, rgb(0 0 0 / 90%));
+        opacity: 0;
+        transition: opacity 300ms ease;
+    }
+
+    .gallery-card:hover .gallery-caption {
+        opacity: 1;
+    }
+
+    .gallery-caption p {
+        color: white;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .gallery-caption span {
+        display: block;
+        margin-top: 4px;
+        color: #38bdf8;
+        font-family: monospace;
+        font-size: 10px;
+    }
+
+    .detail-button {
+        flex-shrink: 0;
+        padding: 6px 9px;
+        border: 1px solid rgb(255 255 255 / 30%);
+        color: white;
+        font-family: monospace;
+        font-size: 10px;
+        transition: 200ms ease;
+    }
+
+    .detail-button:hover {
+        background: #b6ff00;
+        border-color: #b6ff00;
+        color: #090909;
+    }
+
+    /* Modal */
+    .image-modal {
+        width: min(90vw, 760px);
+        max-width: none;
+        max-height: 90vh;
+        padding: 0;
+        margin: auto;
+        overflow: visible;
+        border: 1px solid rgb(255 255 255 / 15%);
+        background: #101010;
+        color: white;
+    }
+
+    .image-modal::backdrop {
+        background: rgb(0 0 0 / 85%);
+        backdrop-filter: blur(8px);
+    }
+
+    .modal-content {
+        position: relative;
+    }
+
+    .modal-close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 2;
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        background: rgb(0 0 0 / 70%);
+        border: 1px solid rgb(255 255 255 / 25%);
+        color: white;
+        cursor: pointer;
+        transition: 200ms ease;
+    }
+
+    .modal-close:hover {
+        background: #b6ff00;
+        color: black;
+    }
+
+    .modal-image-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        max-height: 70vh;
+        min-height: 200px;
+        background: #080808;
+    }
+
+    .modal-image-wrapper img {
+        display: block;
+        width: 100%;
+        max-height: 70vh;
+        object-fit: contain;
+    }
+
+    .modal-info {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px;
+    }
+
+    .modal-info h2 {
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    .modal-info p {
+        margin-top: 4px;
+        color: #38bdf8;
+        font-family: monospace;
+        font-size: 12px;
+    }
+
+    .download-button {
+        flex-shrink: 0;
+        padding: 10px 14px;
+        background: #b6ff00;
+        color: #090909;
+        font-family: monospace;
+        font-size: 11px;
+        font-weight: 900;
+        transition: 200ms ease;
+    }
+
+    .download-button:hover {
+        background: white;
+    }
+
+    /* Tablet */
+    @media (max-width: 900px) {
+        .gallery-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-auto-rows: 85px;
+        }
+    }
+
+    /* Mobile carousel */
+    @media (max-width: 640px) {
+        .gallery-wrapper::before,
+        .gallery-wrapper::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 24px;
+            z-index: 2;
+            pointer-events: none;
         }
 
-        .gallery-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: 1000px;
-            margin-inline: auto;
+        .gallery-wrapper::before {
+            left: 0;
+            background: linear-gradient(to right, #090909, transparent);
+        }
+
+        .gallery-wrapper::after {
+            right: 0;
+            background: linear-gradient(to left, #090909, transparent);
         }
 
         .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            grid-auto-rows: clamp(65px, 8vw, 100px);
-            grid-auto-flow: dense;
-            gap: 10px;
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 4px 20px 16px;
+            scroll-snap-type: x mandatory;
+            scroll-padding-inline: 20px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
         }
 
-        .gallery-card {
-            min-width: 0;
-            position: relative;
-            overflow: hidden;
-            background: #111;
-            border: 1px solid rgb(255 255 255 / 10%);
+        .gallery-grid::-webkit-scrollbar {
+            display: none;
         }
 
-        .gallery-card.square {
-            grid-column: span 1;
-            grid-row: span 2;
+        .gallery-card,
+        .gallery-card.square,
+        .gallery-card.tall {
+            flex: 0 0 68vw;
+            max-width: 280px;
+            height: 280px;
+            grid-column: auto;
+            grid-row: auto;
+            scroll-snap-align: center;
         }
 
         .gallery-card.tall {
-            grid-column: span 1;
-            grid-row: span 3;
-        }
-
-        .gallery-media {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-        }
-
-        .gallery-image {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            filter: grayscale(100%);
-            transition:
-                filter 400ms ease,
-                transform 600ms ease;
-        }
-
-        .gallery-card:hover .gallery-image {
-            filter: grayscale(0%);
-            transform: scale(1.04);
-        }
-
-        .gallery-tag {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            padding: 3px 8px;
-            background: #b6ff00;
-            color: #090909;
-            font-size: 10px;
-            font-weight: 900;
-            transform: rotate(-4deg);
+            height: 340px;
         }
 
         .gallery-caption {
-            position: absolute;
-            inset: auto 0 0;
-            display: flex;
-            align-items: end;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 35px 12px 12px;
-            background: linear-gradient(transparent, rgb(0 0 0 / 90%));
-            opacity: 0;
-            transition: opacity 300ms ease;
-        }
-
-        .gallery-card:hover .gallery-caption {
             opacity: 1;
         }
 
         .gallery-caption p {
-            color: white;
             font-size: 12px;
-            font-weight: 800;
-        }
-
-        .gallery-caption span {
-            display: block;
-            margin-top: 4px;
-            color: #38bdf8;
-            font-family: monospace;
-            font-size: 10px;
         }
 
         .detail-button {
-            flex-shrink: 0;
-            padding: 6px 9px;
-            border: 1px solid rgb(255 255 255 / 30%);
-            color: white;
-            font-family: monospace;
-            font-size: 10px;
-            transition: 200ms ease;
+            font-size: 9px;
+            padding: 5px 7px;
         }
 
-        .detail-button:hover {
-            background: #b6ff00;
-            border-color: #b6ff00;
-            color: #090909;
-        }
-
-        /* Modal */
         .image-modal {
-            width: min(90vw, 760px);
-            max-width: none;
-            max-height: 90vh;
-            padding: 0;
-            margin: auto;
-            overflow: visible;
-            border: 1px solid rgb(255 255 255 / 15%);
-            background: #101010;
-            color: white;
-        }
-
-        .image-modal::backdrop {
-            background: rgb(0 0 0 / 85%);
-            backdrop-filter: blur(8px);
-        }
-
-        .modal-content {
-            position: relative;
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            z-index: 2;
-            display: grid;
-            width: 34px;
-            height: 34px;
-            place-items: center;
-            background: rgb(0 0 0 / 70%);
-            border: 1px solid rgb(255 255 255 / 25%);
-            color: white;
-            cursor: pointer;
-            transition: 200ms ease;
-        }
-
-        .modal-close:hover {
-            background: #b6ff00;
-            color: black;
-        }
-
-        .modal-image-wrapper {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            max-height: 70vh;
-            min-height: 200px;
-            background: #080808;
-        }
-
-        .modal-image-wrapper img {
-            display: block;
-            width: 100%;
-            max-height: 70vh;
-            object-fit: contain;
+            width: 92vw;
         }
 
         .modal-info {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            padding: 18px;
+            padding: 14px;
         }
 
         .modal-info h2 {
-            font-size: 16px;
-            font-weight: 800;
-        }
-
-        .modal-info p {
-            margin-top: 4px;
-            color: #38bdf8;
-            font-family: monospace;
-            font-size: 12px;
+            font-size: 14px;
         }
 
         .download-button {
-            flex-shrink: 0;
-            padding: 10px 14px;
-            background: #b6ff00;
-            color: #090909;
-            font-family: monospace;
-            font-size: 11px;
-            font-weight: 900;
-            transition: 200ms ease;
+            padding: 9px 10px;
+            font-size: 10px;
         }
+    }
+</style>
 
-        .download-button:hover {
-            background: white;
-        }
+<script>
+    const modal = document.querySelector<HTMLDialogElement>("#image-modal");
+    const modalImage = document.querySelector<HTMLImageElement>("#modal-image");
+    const modalCaption = document.querySelector<HTMLElement>("#modal-caption");
+    const modalAuthor = document.querySelector<HTMLElement>("#modal-author");
+    const modalDownload =
+        document.querySelector<HTMLAnchorElement>("#modal-download");
+    const closeButton =
+        document.querySelector<HTMLButtonElement>("#modal-close");
 
-        /* Tablet */
-        @media (max-width: 900px) {
-            .gallery-grid {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                grid-auto-rows: 85px;
-            }
-        }
+    document.querySelectorAll<HTMLElement>(".gallery-card").forEach((card) => {
+        const button = card.querySelector<HTMLButtonElement>(".detail-button");
 
-        /* Mobile carousel */
-        @media (max-width: 640px) {
-            .gallery-wrapper::before,
-            .gallery-wrapper::after {
-                content: "";
-                position: absolute;
-                top: 0;
-                bottom: 0;
-                width: 24px;
-                z-index: 2;
-                pointer-events: none;
-            }
+        button?.addEventListener("click", () => {
+            const src = card.dataset.src || "";
+            const caption = card.dataset.caption || "";
+            const author = card.dataset.author || "";
 
-            .gallery-wrapper::before {
-                left: 0;
-                background: linear-gradient(to right, #090909, transparent);
-            }
+            if (
+                !modal ||
+                !modalImage ||
+                !modalCaption ||
+                !modalAuthor ||
+                !modalDownload
+            )
+                return;
 
-            .gallery-wrapper::after {
-                right: 0;
-                background: linear-gradient(to left, #090909, transparent);
-            }
+            modalImage.src = src;
+            modalImage.alt = caption;
+            modalCaption.textContent = caption;
+            modalAuthor.textContent = `@${author}`;
+            modalDownload.href = src;
+            modalDownload.download = src.split("/").pop() || "image";
 
-            .gallery-grid {
-                display: flex;
-                gap: 12px;
-                overflow-x: auto;
-                overflow-y: hidden;
-                padding: 4px 20px 16px;
-                scroll-snap-type: x mandatory;
-                scroll-padding-inline: 20px;
-                -webkit-overflow-scrolling: touch;
-                scrollbar-width: none;
-            }
-
-            .gallery-grid::-webkit-scrollbar {
-                display: none;
-            }
-
-            .gallery-card,
-            .gallery-card.square,
-            .gallery-card.tall {
-                flex: 0 0 68vw;
-                max-width: 280px;
-                height: 280px;
-                grid-column: auto;
-                grid-row: auto;
-                scroll-snap-align: center;
-            }
-
-            .gallery-card.tall {
-                height: 340px;
-            }
-
-            .gallery-caption {
-                opacity: 1;
-            }
-
-            .gallery-caption p {
-                font-size: 12px;
-            }
-
-            .detail-button {
-                font-size: 9px;
-                padding: 5px 7px;
-            }
-
-            .image-modal {
-                width: 92vw;
-            }
-
-            .modal-info {
-                padding: 14px;
-            }
-
-            .modal-info h2 {
-                font-size: 14px;
-            }
-
-            .download-button {
-                padding: 9px 10px;
-                font-size: 10px;
-            }
-        }
-    </style>
-
-    <script>
-        const modal = document.querySelector<HTMLDialogElement>("#image-modal");
-        const modalImage =
-            document.querySelector<HTMLImageElement>("#modal-image");
-        const modalCaption =
-            document.querySelector<HTMLElement>("#modal-caption");
-        const modalAuthor =
-            document.querySelector<HTMLElement>("#modal-author");
-        const modalDownload =
-            document.querySelector<HTMLAnchorElement>("#modal-download");
-        const closeButton =
-            document.querySelector<HTMLButtonElement>("#modal-close");
-
-        document
-            .querySelectorAll<HTMLElement>(".gallery-card")
-            .forEach((card) => {
-                const button =
-                    card.querySelector<HTMLButtonElement>(".detail-button");
-
-                button?.addEventListener("click", () => {
-                    const src = card.dataset.src || "";
-                    const caption = card.dataset.caption || "";
-                    const author = card.dataset.author || "";
-
-                    if (
-                        !modal ||
-                        !modalImage ||
-                        !modalCaption ||
-                        !modalAuthor ||
-                        !modalDownload
-                    )
-                        return;
-
-                    modalImage.src = src;
-                    modalImage.alt = caption;
-                    modalCaption.textContent = caption;
-                    modalAuthor.textContent = `@${author}`;
-                    modalDownload.href = src;
-                    modalDownload.download = src.split("/").pop() || "image";
-
-                    modal.showModal();
-                });
-            });
-
-        closeButton?.addEventListener("click", () => modal?.close());
-
-        modal?.addEventListener("click", (event) => {
-            if (event.target === modal) modal.close();
+            modal.showModal();
         });
-    </script>
-</html>
+    });
+
+    closeButton?.addEventListener("click", () => modal?.close());
+
+    modal?.addEventListener("click", (event) => {
+        if (event.target === modal) modal.close();
+    });
+</script>

@@ -1,24 +1,29 @@
 ---
-// src/components/IdentityCard.astro
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
 interface Props {
     name: string;
     nim: string;
-    ig: string; // tanpa @
-    img: string;
+    ig: string;
+    img: ImageMetadata;
     artist: string;
     song: string;
-    href?: string;
     quote?: string;
+    gender: "boys" | "girls";
 }
 
-const { name, nim, ig, img, artist, song, href = "#", quote } = Astro.props;
+const { name, nim, ig, img, artist, song, quote, gender } = Astro.props;
 ---
 
 <article class="group relative flex flex-col border-2 border-white/10 bg-black p-4 transition duration-300">
     <div class="flex items-start gap-3">
-        <img
+        <Image
             src={img}
             alt={name}
+            width={56}
+            height={56}
+            quality={80}
             class="h-14 w-14 shrink-0 border-2 border-neon-green object-cover grayscale transition group-hover:grayscale-0"
             loading="lazy"
         />

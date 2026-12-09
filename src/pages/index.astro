@@ -6,6 +6,10 @@ import About from "../components/About.astro";
 import Member from "../components/Member.astro";
 import Gallery from "../components/Gallery.astro";
 import Distortion from "../components/elements/Distortion.astro";
+import SendMessage from "../components/SendMessage.astro";
+
+import Navbar from "../components/Navbar.astro";
+import UhamkaPart from "../components/UhamkaPart.astro";
 ---
 
 <html lang="id">
@@ -16,11 +20,14 @@ import Distortion from "../components/elements/Distortion.astro";
         <link rel="stylesheet" href="../styles/global.css" />
     </head>
     <body class="bg-[#090909] antialiased">
+        <Navbar />
         <Hero />
+        <Distortion />
         <About />
+        <UhamkaPart />
         <Member />
         <Gallery />
-        <Distortion />
+        <SendMessage />
         <footer class="border-t border-white/10 bg-black px-6 py-8 text-center font-mono text-xs uppercase tracking-widest text-zinc-500">
             1F — INFORMATIKACAWW © 2026
         </footer>
