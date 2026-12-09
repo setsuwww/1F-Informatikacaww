@@ -22,6 +22,10 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+.handwriting {
+    font-family: cursive;
+}
+
 /* ===== Neon text utilities (glow di huruf) ===== */
 @utility text-neon-green {
   color: var(--color-neon-green);

@@ -34,13 +34,13 @@ const { targetText = "{ 1F }", heightClass = "h-[450px] md:h-[650px]" } =
     <!-- Minimal Cyberpunk HUD Metadata & Trigger -->
     <div class="absolute bottom-3 left-4 right-4 z-20 flex items-center justify-between text-[11px] font-mono tracking-widest uppercase text-neutral-500 pointer-events-none">
         <div class="flex items-center gap-2">
-            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#00ff66] animate-pulse"></span>
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#c8ff00] animate-pulse"></span>
             <span>1F System noise.</span>
         </div>
         <button
             type="button"
             data-retrigger-btn
-            class="pointer-events-auto px-2.5 py-1 bg-neutral-950/90 border border-neutral-800 text-[#00ff66] hover:border-[#00ff66] hover:bg-[#00ff66]/10 transition-colors rounded text-[10px]"
+            class="pointer-events-auto px-2.5 py-1 bg-neutral-950/90 border border-neutral-800 text-[#c8ff00] hover:border-[#c8ff00] hover:bg-[#c8ff00]/10 transition-colors rounded text-[10px]"
         >
             [ RE-INITIALIZE ]
         </button>
@@ -87,7 +87,7 @@ const { targetText = "{ 1F }", heightClass = "h-[450px] md:h-[650px]" } =
             targetX: -9999,
             targetY: -9999,
             active: false,
-            radius: 10,
+            radius: 55,
             currentRadius: 0,
         };
 
@@ -187,9 +187,10 @@ const { targetText = "{ 1F }", heightClass = "h-[450px] md:h-[650px]" } =
             this.canvas.height = Math.floor(this.height * this.dpr);
             this.ctx.scale(this.dpr, this.dpr);
 
+            // Radius kecil & proporsional (sekitar 45–75 px)
             this.pointer.radius = Math.max(
-                95,
-                Math.min(this.width, this.height) * 0.26,
+                45,
+                Math.min(this.width, this.height) * 0.11,
             );
             this.buildParticleGrid();
         }
@@ -313,7 +314,7 @@ const { targetText = "{ 1F }", heightClass = "h-[450px] md:h-[650px]" } =
                     p.lockProgress = Math.min(1, p.lockProgress + 0.035);
                 }
 
-                // 2. Cursor magnification & radial displacement physics
+                // 2. Cursor magnification & radial displacement physics (halus / tipis)
                 let magFactor = 0;
                 let forceX = 0;
                 let forceY = 0;
@@ -329,9 +330,9 @@ const { targetText = "{ 1F }", heightClass = "h-[450px] md:h-[650px]" } =
                         const normalized = 1 - dist / magR;
                         magFactor = Math.sin(normalized * (Math.PI / 2));
 
-                        // Subtle outward lens push + tangential swirl distortion
-                        const pushStrength = magFactor * 14;
-                        const swirlStrength = magFactor * 5;
+                        // Dorongan keluar & putaran halus
+                        const pushStrength = magFactor * 5;
+                        const swirlStrength = magFactor * 2;
                         forceX =
                             (dx / dist) * pushStrength -
                             (dy / dist) * swirlStrength;
@@ -353,8 +354,8 @@ const { targetText = "{ 1F }", heightClass = "h-[450px] md:h-[650px]" } =
                 // 4. Character scrambling logic
                 p.scrambleTimer -= 1;
                 if (magFactor > 0.15) {
-                    // Rapid scrambling inside cursor lens
-                    if (Math.random() < 0.25 + magFactor * 0.45) {
+                    // Scramble tipis di dalam area hover
+                    if (Math.random() < 0.06 + magFactor * 0.12) {
                         p.char = this.randomGlyph();
                     }
                 } else if (p.lockProgress < 1) {
@@ -366,12 +367,10 @@ const { targetText = "{ 1F }", heightClass = "h-[450px] md:h-[650px]" } =
                 } else {
                     // Ambient digital noise fluctuation
                     if (p.isTarget) {
-                        // Target glyphs stay mostly locked with rare micro-glitches
                         if (Math.random() < 0.004) {
                             p.char = this.randomGlyph();
                         }
                     } else {
-                        // Background matrix slowly mutates
                         if (p.scrambleTimer <= 0) {
                             p.char = this.randomGlyph();
                             p.scrambleTimer = 18 + Math.random() * 75;
@@ -379,10 +378,10 @@ const { targetText = "{ 1F }", heightClass = "h-[450px] md:h-[650px]" } =
                     }
                 }
 
-                // 5. Render character
-                const scale = 1 + magFactor * 0.78;
+                // 5. Render character (perbesaran tipis)
+                const scale = 1 + magFactor * 0.28;
                 const fontSize = baseFontSize * scale;
-                const isBold = p.isTarget || magFactor > 0.35;
+                const isBold = p.isTarget || magFactor > 0.55;
 
                 ctx.font = `${isBold ? "700" : "400"} ${fontSize.toFixed(1)}px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`;
 
@@ -393,40 +392,36 @@ const { targetText = "{ 1F }", heightClass = "h-[450px] md:h-[650px]" } =
 
                 // Color & Glow Styling
                 if (magFactor > 0.1) {
-                    // Inside Magnifier Lens: High-contrast neon green & chromatic violet highlights
                     if (p.isTarget) {
-                        ctx.fillStyle = magFactor > 0.6 ? "#eafff2" : "#00ff66";
-                        ctx.shadowColor = "#00ff66";
-                        ctx.shadowBlur = 10 * magFactor;
+                        ctx.fillStyle = magFactor > 0.7 ? "#eafff2" : "#c8ff00";
+                        ctx.shadowColor = "#c8ff00";
+                        ctx.shadowBlur = 4 * magFactor;
                     } else {
                         ctx.fillStyle = p.isViolet
-                            ? `rgba(176, 38, 255, ${0.45 + magFactor * 0.55})`
-                            : `rgba(0, 255, 102, ${0.3 + magFactor * 0.6})`;
-                        ctx.shadowColor = p.isViolet ? "#b026ff" : "#00ff66";
-                        ctx.shadowBlur = 6 * magFactor;
+                            ? `rgba(176, 38, 255, ${0.3 + magFactor * 0.35})`
+                            : `rgba(200, 255, 0, ${0.22 + magFactor * 0.35})`;
+                        ctx.shadowColor = p.isViolet ? "#b026ff" : "#c8ff00";
+                        ctx.shadowBlur = 2.5 * magFactor;
                     }
                 } else if (p.isTarget && p.lockProgress > 0.2) {
-                    // Locked Target Typography
                     ctx.fillStyle =
                         p.isViolet && Math.random() < 0.04
                             ? "#b026ff"
-                            : "#00ff66";
-                    ctx.shadowColor = "rgba(0, 255, 102, 0.55)";
-                    ctx.shadowBlur = 8;
+                            : "#c8ff00";
+                    ctx.shadowColor = "rgba(200, 255, 0, 0.45)";
+                    ctx.shadowBlur = 6;
                 } else {
-                    // Ambient Background ASCII Noise
                     ctx.shadowBlur = 0;
                     if (p.isViolet) {
                         ctx.fillStyle = "rgba(157, 78, 221, 0.24)";
                     } else {
-                        ctx.fillStyle = "rgba(0, 255, 102, 0.13)";
+                        ctx.fillStyle = "rgba(200, 255, 0, 0.13)";
                     }
                 }
 
                 ctx.fillText(p.char, drawX, p.y);
             }
 
-            // Reset shadow before drawing cursor lens reticle
             ctx.shadowBlur = 0;
 
             // 6. Subtle Cyberpunk Lens Reticle Ring
@@ -434,22 +429,21 @@ const { targetText = "{ 1F }", heightClass = "h-[450px] md:h-[650px]" } =
                 ctx.save();
                 ctx.beginPath();
                 ctx.arc(this.pointer.x, this.pointer.y, magR, 0, Math.PI * 2);
-                ctx.strokeStyle = "rgba(0, 255, 102, 0.22)";
+                ctx.strokeStyle = "rgba(200, 255, 0, 0.18)";
                 ctx.lineWidth = 1;
-                ctx.setLineDash([4, 6]);
+                ctx.setLineDash([3, 6]);
                 ctx.stroke();
 
-                // Inner violet accent arc
                 ctx.beginPath();
                 ctx.arc(
                     this.pointer.x,
                     this.pointer.y,
-                    magR * 0.96,
+                    magR * 0.95,
                     now * 0.0015,
-                    now * 0.0015 + Math.PI * 0.45,
+                    now * 0.0015 + Math.PI * 0.35,
                 );
-                ctx.strokeStyle = "rgba(176, 38, 255, 0.45)";
-                ctx.lineWidth = 1.5;
+                ctx.strokeStyle = "rgba(176, 38, 255, 0.35)";
+                ctx.lineWidth = 1;
                 ctx.setLineDash([]);
                 ctx.stroke();
                 ctx.restore();
