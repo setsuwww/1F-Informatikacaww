@@ -1,0 +1,135 @@
+---
+const stack = [
+    {
+        name: "Astro",
+        role: "Web Framework",
+        detail: "Static-first architecture",
+    },
+    {
+        name: "Vite",
+        role: "Build Tool",
+        detail: "Fast development workflow",
+    },
+    {
+        name: "TypeScript",
+        role: "Language",
+        detail: "Safer and structured code",
+    },
+    {
+        name: "Tailwind CSS",
+        role: "Styling",
+        detail: "Utility-first styling",
+    },
+    {
+        name: "GitHub",
+        role: "Version Control",
+        detail: "Code & collaboration",
+    },
+    {
+        name: "Vercel",
+        role: "Deployment",
+        detail: "Production hosting",
+    },
+];
+---
+
+<section
+    id="stack"
+    class="mx-auto max-w-7xl px-6 py-24 text-white sm:px-8 lg:px-12 lg:py-32"
+>
+    <!-- Section Label -->
+    <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-4 font-mono text-[10px] tracking-[0.1em] text-[#808a7b]">
+        <span>04 / THE TOOLKIT</span>
+        <span>MY WORKFLOW</span>
+    </div>
+
+    <!-- Section Heading -->
+    <div
+        data-reveal
+        class="mt-16 flex flex-col justify-between gap-6 opacity-0 translate-y-5 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] lg:mt-[70px] lg:flex-row lg:items-end"
+    >
+        <div>
+            <p class="font-mono text-[10px] tracking-[0.1em] text-[#eab308]">
+                BUILT WITH
+            </p>
+
+            <h2 class="mt-5 text-5xl font-bold leading-none tracking-[-0.075em] sm:text-6xl lg:text-7xl">
+                The tools behind
+                <br />
+                the <span class="text-neon-green">experience.</span>
+            </h2>
+        </div>
+
+        <p class="max-w-sm text-sm leading-[1.9] text-[#929b91]">
+            A lightweight workflow focused on development experience,
+            maintainability, and reliable deployment.
+        </p>
+    </div>
+
+    <!-- Stack Grid -->
+    <div class="mt-14 grid grid-cols-1 border-l border-t border-white/10 sm:grid-cols-2 lg:grid-cols-3">
+        {stack.map((item, index) => (
+            <article
+                data-reveal
+                class="group min-h-[185px] border-b border-r border-white/10 p-6 opacity-0 translate-y-5 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#101410] sm:p-7"
+            >
+                <span class="font-mono text-[10px] tracking-[0.1em] text-[#727d6d]">
+                    {String(index + 1).padStart(2, "0")}
+                </span>
+
+                <h3 class="mt-7 text-[22px] font-semibold tracking-[-0.05em] transition-colors duration-200 group-hover:text-[#c8ff00]">
+                    {item.name}
+                </h3>
+
+                <span class="mt-1 block font-mono text-[10px] text-[#c8ff00]">
+                    {item.role}
+                </span>
+
+                <p class="mt-4 text-xs text-[#929b91]">{item.detail}</p>
+            </article>
+        ))}
+    </div>
+</section>
+
+<script>
+    function initReveal() {
+        const elements = document.querySelectorAll<HTMLElement>(
+            "[data-reveal]:not([data-reveal-ready])",
+        );
+
+        if (!("IntersectionObserver" in window)) {
+            elements.forEach((element) => {
+                element.classList.remove("opacity-0", "translate-y-5");
+                element.classList.add("opacity-100", "translate-y-0");
+            });
+            return;
+        }
+
+        const observer = new IntersectionObserver(
+            (entries, currentObserver) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+
+                    const element = entry.target;
+
+                    element.classList.remove("opacity-0", "translate-y-5");
+                    element.classList.add("opacity-100", "translate-y-0");
+
+                    currentObserver.unobserve(element);
+                });
+            },
+            {
+                threshold: 0.12,
+                rootMargin: "0px 0px -35px 0px",
+            },
+        );
+
+        elements.forEach((element) => {
+            element.dataset.revealReady = "true";
+            observer.observe(element);
+        });
+    }
+
+    initReveal();
+    document.addEventListener("astro:page-load", initReveal);
+</script>
