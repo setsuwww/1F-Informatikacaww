@@ -4,7 +4,7 @@ interface Props {
     heightClass?: string;
 }
 
-const { targetText = "{ 1F }", heightClass = "h-[450px] md:h-[100vh]" } =
+const { targetText = "F*CK", heightClass = "h-[450px] md:h-[100vh]" } =
     Astro.props;
 ---
 
@@ -62,7 +62,7 @@ const { targetText = "{ 1F }", heightClass = "h-[450px] md:h-[100vh]" } =
         private resizeObserver: ResizeObserver;
 
         // ASCII character pool
-        private readonly glyphs = "!@#$%^&*()_+{}[]<>?/\\|~=;:";
+        private readonly glyphs = "!@#$%&*-+{}[]<>";
 
         // Grid & Particle configuration
         private particles: Array<{
