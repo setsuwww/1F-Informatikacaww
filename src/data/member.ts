@@ -102,14 +102,14 @@ export const members: Member[] = [
     gender: "boys",
   },
   {
-    name: "Muhammad Fais - (Pais)",
+    name: "Muhammad Fais Maulana - (Pais)",
     nim: "000000000000",
     ig: "mhmmdfaiz14_",
     img: a,
-    artist: "Avenged Sevenfold",
-    song: "Custer - Slipknot",
+    artist: "Raditya Dika",
+    song: "Nenekku pahlawanku - Wali",
     quote:
-      "Jika tidak bisa menjadi orang baik, maka jangan menjadi orang jahat.",
+      "i wasn't born to have everything figured out. I was born to learn, adapt, build, and become",
     gender: "boys",
   },
   {
@@ -181,12 +181,12 @@ export const members: Member[] = [
   {
     name: "Ubeidillah Faqih",
     nim: "000000000000",
-    ig: "jd.edo_",
+    ig: "Jd.edo_",
     img: a,
-    artist: "Avenged Sevenfold",
-    song: "Custer - Slipknot",
+    artist: "YoRi",
+    song: "All Role",
     quote:
-      "Jika tidak bisa menjadi orang baik, maka jangan menjadi orang jahat.",
-    gender: "girls",
+      "pernah savage tapi gagal victory, pernah mencintai tapi gagal memiliki ADIOS-",
+    gender: "boys",
   },
 ];

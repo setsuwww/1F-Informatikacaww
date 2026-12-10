@@ -62,6 +62,8 @@ const { imageSrc = ftii, imageAlt = "Arsitektur modern kampus FTII UHAMKA" } =
         width: 100%;
         height: 100vh;
         overflow: clip;
+        perspective: 1200px;
+        perspective-origin: center center;
     }
 
     .uhamka-media-frame {
@@ -73,9 +75,12 @@ const { imageSrc = ftii, imageAlt = "Arsitektur modern kampus FTII UHAMKA" } =
         border-radius: 12px;
         overflow: hidden;
         isolation: isolate;
-        will-change: width, height, border-radius;
-        transition: none;
+        transform-style: preserve-3d;
+        backface-visibility: hidden;
         transform-origin: center center;
+        transform: rotateX(0deg);
+        will-change: width, height, border-radius, transform;
+        transition: none;
     }
 
     .uhamka-media-img {
@@ -185,7 +190,7 @@ const { imageSrc = ftii, imageAlt = "Arsitektur modern kampus FTII UHAMKA" } =
         color: rgba(255, 255, 255, 0.88);
     }
 
-    /* State when image reaches full viewport */
+    /* State when image reaches full viewport and settled orientation */
     .uhamka-media-frame.is-revealed .uhamka-scrim {
         opacity: 1;
     }
@@ -206,12 +211,15 @@ const { imageSrc = ftii, imageAlt = "Arsitektur modern kampus FTII UHAMKA" } =
         .uhamka-sticky-viewport {
             position: relative;
             height: 100vh;
+            perspective: none;
         }
 
         .uhamka-media-frame {
             width: 100vw !important;
             height: 100vh !important;
             border-radius: 0 !important;
+            transform: rotateX(0deg) !important;
+            transform-style: flat;
             will-change: auto;
         }
 
@@ -222,6 +230,7 @@ const { imageSrc = ftii, imageAlt = "Arsitektur modern kampus FTII UHAMKA" } =
 
         .uhamka-reveal-content {
             opacity: 1;
+            visibility: visible;
             transform: translateY(0);
             transition: none;
         }
@@ -233,7 +242,9 @@ const { imageSrc = ftii, imageAlt = "Arsitektur modern kampus FTII UHAMKA" } =
         const INITIAL_W = 400;
         const INITIAL_H = 200;
         const INITIAL_RADIUS = 100;
-        const REVEAL_THRESHOLD = 0.78;
+        const MAX_FLIP_DEG = 30;
+        const REVEAL_PROGRESS_THRESHOLD = 0.88;
+        const SETTLED_ANGLE_THRESHOLD = 1.5;
 
         const prefersReducedMotion = window.matchMedia(
             "(prefers-reduced-motion: reduce)",
@@ -255,6 +266,7 @@ const { imageSrc = ftii, imageAlt = "Arsitektur modern kampus FTII UHAMKA" } =
                 frame.style.width = "100vw";
                 frame.style.height = "100vh";
                 frame.style.borderRadius = "0px";
+                frame.style.transform = "rotateX(0deg)";
                 if (!isRevealed) {
                     isRevealed = true;
                     frame.classList.add("is-revealed");
@@ -277,7 +289,7 @@ const { imageSrc = ftii, imageAlt = "Arsitektur modern kampus FTII UHAMKA" } =
                     1,
                 );
 
-                // Progress 0 saat bagian atas section menyentuh top viewport, 1 saat mencapai akhir track
+                // Satu sumber scroll progress (0.0 -> 1.0) berdasarkan posisi section
                 const scrolled = clamp(-rect.top, 0, scrollableDistance);
                 const progress = scrolled / scrollableDistance;
 
@@ -288,12 +300,20 @@ const { imageSrc = ftii, imageAlt = "Arsitektur modern kampus FTII UHAMKA" } =
                 const currentH = startH + (viewportH - startH) * progress;
                 const currentRadius = INITIAL_RADIUS * (1 - progress);
 
+                // Rotasi 3D horizontal-axis flip: mulai 0deg -> miring halus -> kembali 0deg saat fullscreen
+                const currentRotateX =
+                    Math.sin(progress * Math.PI) * MAX_FLIP_DEG;
+
                 frame.style.width = `${currentW}px`;
                 frame.style.height = `${currentH}px`;
                 frame.style.borderRadius = `${Math.max(0, currentRadius).toFixed(2)}px`;
+                frame.style.transform = `rotateX(${currentRotateX.toFixed(2)}deg)`;
 
-                const revealProgress = clamp((progress - 0.72) / 0.18, 0, 1);
-                const shouldReveal = revealProgress >= 1;
+                // Teks & scrim hanya muncul setelah ukuran mendekati penuh dan rotasi kembali rata (0deg)
+                const shouldReveal =
+                    progress >= REVEAL_PROGRESS_THRESHOLD &&
+                    Math.abs(currentRotateX) <= SETTLED_ANGLE_THRESHOLD;
+
                 if (shouldReveal !== isRevealed) {
                     isRevealed = shouldReveal;
                     frame.classList.toggle("is-revealed", isRevealed);
@@ -310,10 +330,10 @@ const { imageSrc = ftii, imageAlt = "Arsitektur modern kampus FTII UHAMKA" } =
             window.addEventListener("resize", requestTick, { passive: true });
             prefersReducedMotion.addEventListener("change", requestTick);
 
-            // Posisi awal saat halaman dimuat
+            // Sinkronkan posisi awal saat dimuat
             updateFrame();
 
-            // Cleanup jika elemen dihapus / navigasi swap
+            // Cleanup saat elemen dihapus atau navigasi swap
             const observer = new MutationObserver(() => {
                 if (!section.isConnected) {
                     if (rafId !== null) {
