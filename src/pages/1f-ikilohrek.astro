@@ -556,7 +556,6 @@ export const prerender = false;
 
                         alert("Pesan berhasil dihapus.");
                     } catch (error) {
-                        console.error("Delete message error:", error);
                         alert("Terjadi kesalahan saat menghapus pesan.");
                     }
                 };
@@ -662,64 +661,6 @@ export const prerender = false;
                     renderMessages();
                 });
             }
-
-            const raw = localStorage.getItem("1f_messages_data");
-            const parsed = JSON.parse(raw || "[]");
-
-            const messages = parsed.map((row, idx) => ({
-                id: String(row?.id ?? `msg-${idx}`),
-                from: String(row?.from ?? row?.sender ?? "Anonim"),
-                to: String(row?.to ?? row?.recipient ?? ""),
-                message: String(row?.message ?? row?.content ?? ""),
-                createdAt: String(row?.createdAt ?? ""),
-            }));
-
-            const activeFilter = "All";
-            const keywordQuery = "";
-
-            const filtered = messages.filter((m) => {
-                const toStr = String(m?.to || "");
-                const fromStr = String(m?.from || "");
-                const msgStr = String(m?.message || "");
-
-                const matchRecipient =
-                    activeFilter === "All" ||
-                    toStr.toLowerCase() === activeFilter.toLowerCase();
-
-                const matchKeyword =
-                    !keywordQuery ||
-                    fromStr.toLowerCase().includes(keywordQuery) ||
-                    toStr.toLowerCase().includes(keywordQuery) ||
-                    msgStr.toLowerCase().includes(keywordQuery);
-
-                return matchRecipient && matchKeyword;
-            });
-
-            console.log({
-                raw,
-                messages,
-                filtered,
-                filteredCount: filtered.length,
-            });
-
-            // 1. Periksa apakah ada ID elemen yang duplikat
-            console.log({
-                gridCount: document.querySelectorAll("#messages-grid").length,
-                counterCount:
-                    document.querySelectorAll("#message-counter").length,
-                emptyCount: document.querySelectorAll("#empty-state").length,
-            });
-
-            // 2. Periksa gambar yang URL-nya bermasalah
-            console.table(
-                [...document.querySelectorAll("#messages-grid img")].map(
-                    (img) => ({
-                        src: img.getAttribute("src"),
-                        currentSrc: img.currentSrc,
-                        complete: img.complete,
-                    }),
-                ),
-            );
 
             initPage();
             document.addEventListener("astro:page-load", initPage);
