@@ -21,21 +21,8 @@ const optimizedMembers = await Promise.all(
 
 <section
     id="message"
-    class="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-6 py-16"
+    class="relative mx-auto flex max-w-7xl flex-col justify-center px-6 py-16"
 >
-    <!-- Top Back Link -->
-    <div class="mb-6 flex items-center justify-between">
-        <a
-            href="/"
-            class="font-mono text-xs uppercase tracking-widest text-zinc-400 transition-colors hover:text-[#c8ff00]"
-        >
-            ← Home
-        </a>
-        <span class="font-mono text-[11px] uppercase tracking-widest text-zinc-600">
-            1F // DIRECT_TRANSMISSION
-        </span>
-    </div>
-
     <!-- Section Title -->
     <div class="mb-8 space-y-2">
         <p class="font-mono text-xs uppercase tracking-widest text-[#eab308]">
@@ -252,7 +239,7 @@ const optimizedMembers = await Promise.all(
 <script>
     const STORAGE_MESSAGES_KEY = "1f_messages_data";
     const STORAGE_COUNT_KEY = "1f_messages_sent_count";
-    const MAX_SEND = 2;
+    const MAX_SEND = 4;
 
     interface MessageItem {
         id: string;
