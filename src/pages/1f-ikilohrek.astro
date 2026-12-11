@@ -158,7 +158,7 @@ export const prerender = false;
                             >
                                 <div class="flex min-w-0 items-center gap-2.5">
                                     <img
-                                        src={member.img}
+                                        src={member.img.src}
                                         alt={member.name}
                                         loading="lazy"
                                         class="h-7 w-7 shrink-0 rounded-full border border-zinc-700 object-cover"
@@ -225,21 +225,11 @@ export const prerender = false;
             </div>
         </main>
 
-        <script
-            id="members-meta-json"
-            type="application/json"
-            set:html={JSON.stringify(members)}
-        ></script>
-
+        <!-- Letakkan di luar <main id="dashboard-content"> -->
         <script>
-            const STORAGE_MESSAGES_KEY = "1f_messages_data";
+            import { members } from "../data/member";
 
-            interface MemberMeta {
-                name: string;
-                ig: string;
-                img: string;
-                gender: "boys" | "girls";
-            }
+            const STORAGE_MESSAGES_KEY = "1f_messages_data";
 
             interface MessageItem {
                 id: string;
@@ -259,18 +249,38 @@ export const prerender = false;
             }
 
             function initPage() {
-                const gate = document.getElementById("password-gate");
-                const dashboard = document.getElementById("dashboard-content");
+                const gate = document.getElementById(
+                    "password-gate",
+                ) as HTMLElement | null;
+                const dashboard = document.getElementById(
+                    "dashboard-content",
+                ) as HTMLElement | null;
                 const unlockForm = document.getElementById(
                     "unlock-form",
                 ) as HTMLFormElement | null;
                 const passInput = document.getElementById(
                     "password-input",
                 ) as HTMLInputElement | null;
-                const passStatus = document.getElementById("password-status");
+                const passStatus = document.getElementById(
+                    "password-status",
+                ) as HTMLElement | null;
                 const unlockBtn = document.getElementById(
                     "unlock-btn",
                 ) as HTMLButtonElement | null;
+
+                if (
+                    !gate ||
+                    !dashboard ||
+                    !unlockForm ||
+                    !passInput ||
+                    !unlockBtn
+                )
+                    return;
+
+                // Hindari memasang event listener lebih dari sekali.
+                if (unlockForm.dataset.initialized === "true") return;
+                unlockForm.dataset.initialized = "true";
+
                 const lockBtn = document.getElementById("lock-btn");
                 const grid = document.getElementById("messages-grid");
                 const emptyState = document.getElementById("empty-state");
@@ -295,27 +305,11 @@ export const prerender = false;
                     ),
                 );
 
-                const membersMetaEl =
-                    document.getElementById("members-meta-json");
-                const membersList: MemberMeta[] = membersMetaEl?.textContent
-                    ? JSON.parse(membersMetaEl.textContent)
-                    : [];
-                const memberMap = new Map<string, MemberMeta>(
-                    membersList.map((m) => [m.name.toLowerCase(), m]),
+                const memberMap = new Map(
+                    Array.isArray(members)
+                        ? members.map((m) => [m.name.toLowerCase(), m])
+                        : [],
                 );
-
-                if (
-                    !gate ||
-                    !dashboard ||
-                    !unlockForm ||
-                    !passInput ||
-                    !passStatus ||
-                    !unlockBtn ||
-                    !grid ||
-                    !emptyState ||
-                    !counter
-                )
-                    return;
 
                 let activeFilter = "All";
                 let keywordQuery = "";
@@ -324,6 +318,7 @@ export const prerender = false;
                     text: string,
                     state: "wait" | "error",
                 ) => {
+                    if (!passStatus) return;
                     passStatus.classList.remove("hidden");
                     passStatus.textContent = text;
                     passStatus.className =
@@ -336,7 +331,15 @@ export const prerender = false;
                     const raw = localStorage.getItem(STORAGE_MESSAGES_KEY);
                     if (!raw) return [];
                     try {
-                        return JSON.parse(raw);
+                        const parsed = JSON.parse(raw);
+                        if (!Array.isArray(parsed)) return [];
+                        return parsed.map((row, idx) => ({
+                            id: String(row?.id ?? `msg-${idx}`),
+                            from: String(row?.from ?? row?.sender ?? "Anonim"),
+                            to: String(row?.to ?? row?.recipient ?? ""),
+                            message: String(row?.message ?? row?.content ?? ""),
+                            createdAt: String(row?.createdAt ?? ""),
+                        }));
                     } catch {
                         return [];
                     }
@@ -348,7 +351,8 @@ export const prerender = false;
 
                     const countMap = new Map<string, number>();
                     for (const msg of messages) {
-                        const key = msg.to.toLowerCase();
+                        if (!msg?.to) continue;
+                        const key = String(msg.to).toLowerCase();
                         countMap.set(key, (countMap.get(key) || 0) + 1);
                     }
 
@@ -400,18 +404,23 @@ export const prerender = false;
                 };
 
                 const renderMessages = () => {
+                    if (!grid || !emptyState || !counter) return;
+
                     const allMessages = getMessages();
                     updateSidebarCounts(allMessages);
 
                     const filtered = allMessages.filter((m) => {
+                        const toStr = String(m?.to || "");
+                        const fromStr = String(m?.from || "");
+                        const msgStr = String(m?.message || "");
                         const matchRecipient =
                             activeFilter === "All" ||
-                            m.to.toLowerCase() === activeFilter.toLowerCase();
+                            toStr.toLowerCase() === activeFilter.toLowerCase();
                         const matchKeyword =
                             !keywordQuery ||
-                            m.from.toLowerCase().includes(keywordQuery) ||
-                            m.to.toLowerCase().includes(keywordQuery) ||
-                            m.message.toLowerCase().includes(keywordQuery);
+                            fromStr.toLowerCase().includes(keywordQuery) ||
+                            toStr.toLowerCase().includes(keywordQuery) ||
+                            msgStr.toLowerCase().includes(keywordQuery);
                         return matchRecipient && matchKeyword;
                     });
 
@@ -426,15 +435,28 @@ export const prerender = false;
                     emptyState.classList.add("hidden");
                     grid.innerHTML = filtered
                         .map((item) => {
+                            const toStr = String(item?.to || "Unknown");
+                            const fromStr = String(item?.from || "Anon");
+                            const msgStr = String(item?.message || "");
+                            const dateStr = String(item?.createdAt || "");
                             const memberInfo = memberMap.get(
-                                item.to.toLowerCase(),
+                                toStr.toLowerCase(),
                             );
                             const isGirls = memberInfo?.gender === "girls";
                             const badgeClass = isGirls
                                 ? "border-[#a855f7]/50 bg-[#a855f7]/15 text-[#a855f7]"
                                 : "border-[#c8ff00]/50 bg-[#c8ff00]/10 text-[#c8ff00]";
+                            const avatarValue = memberInfo?.img;
+
                             const avatarSrc =
-                                memberInfo?.img || "/members/a.jpg";
+                                typeof avatarValue === "string"
+                                    ? avatarValue
+                                    : avatarValue &&
+                                        typeof avatarValue === "object" &&
+                                        "src" in avatarValue &&
+                                        typeof avatarValue.src === "string"
+                                      ? avatarValue.src
+                                      : "../assets/members/a.avif";
 
                             return `
                                 <article class="group flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-zinc-950/90 p-5 shadow-lg transition-all hover:border-zinc-600">
@@ -443,15 +465,15 @@ export const prerender = false;
                                             <div class="flex min-w-0 items-center gap-2.5">
                                                 <img
                                                     src="${escapeHTML(avatarSrc)}"
-                                                    alt="${escapeHTML(item.to)}"
+                                                    alt="${escapeHTML(toStr)}"
                                                     class="h-8 w-8 shrink-0 rounded-full border border-zinc-700 object-cover"
                                                 />
-                                                <div class="min-w-0 font-mono text-xs">
+                                                <div class="min-w-0 font-mono text-xs space-y-1">
                                                     <p class="truncate text-zinc-400">
-                                                        From <strong class="text-white">${escapeHTML(item.from)}</strong>
+                                                        From <strong class="text-white">${escapeHTML(fromStr)}</strong>
                                                     </p>
-                                                    <p class="truncate text-[11px] font-bold text-[#eab308]">
-                                                        To ${escapeHTML(item.to)}
+                                                    <p class="truncate font-bold text-zinc-400">
+                                                        To <strong class="text-[#eab308]">${escapeHTML(toStr)}</strong>
                                                     </p>
                                                 </div>
                                             </div>
@@ -460,17 +482,107 @@ export const prerender = false;
                                             </span>
                                         </div>
                                         <p class="whitespace-pre-line text-sm leading-relaxed text-zinc-200">
-                                            “${escapeHTML(item.message)}”
+                                            “${escapeHTML(msgStr)}”
                                         </p>
                                     </div>
-                                    <div class="mt-5 flex items-center justify-between border-t border-zinc-900/80 pt-3 font-mono text-[11px] text-zinc-500">
-                                        <span>${escapeHTML(item.createdAt)}</span>
-                                        <span class="text-zinc-600">LOG // OK</span>
+                                    <div class="mt-5 flex items-center justify-between border-t border-zinc-900/80 pt-3 font-mono text-[11px]">
+                                        <span class="text-zinc-500">
+                                            ${escapeHTML(dateStr)}
+                                        </span>
+
+                                        <button
+                                            type="button"
+                                            data-delete-message="${escapeHTML(item.id)}"
+                                            class="rounded-md border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 font-bold text-rose-400 transition-colors hover:border-rose-500 hover:bg-rose-500/20"
+                                        >
+                                            DELETE
+                                        </button>
                                     </div>
                                 </article>
                             `;
                         })
                         .join("");
+                };
+
+                const deleteMessage = async (id: string) => {
+                    const password = window.prompt(
+                        "Masukkan password untuk menghapus pesan:",
+                    );
+
+                    if (password === null) return;
+
+                    if (!password.trim()) {
+                        alert("Password tidak boleh kosong.");
+                        return;
+                    }
+
+                    try {
+                        const response = await fetch("/api/unlock-1f", {
+                            method: "DELETE",
+                            headers: {
+                                "Content-Type": "application/json",
+                            },
+                            body: JSON.stringify({ password }),
+                        });
+
+                        if (response.status === 401) {
+                            alert("Password salah. Pesan tidak dihapus.");
+                            return;
+                        }
+
+                        if (!response.ok) {
+                            alert(
+                                "Server gagal memverifikasi password. Coba lagi.",
+                            );
+                            return;
+                        }
+
+                        const messages = getMessages();
+                        const updatedMessages = messages.filter(
+                            (message) => message.id !== id,
+                        );
+
+                        if (updatedMessages.length === messages.length) {
+                            alert("Pesan tidak ditemukan.");
+                            return;
+                        }
+
+                        localStorage.setItem(
+                            STORAGE_MESSAGES_KEY,
+                            JSON.stringify(updatedMessages),
+                        );
+
+                        renderMessages();
+
+                        alert("Pesan berhasil dihapus.");
+                    } catch (error) {
+                        console.error("Delete message error:", error);
+                        alert("Terjadi kesalahan saat menghapus pesan.");
+                    }
+                };
+
+                grid?.addEventListener("click", (event) => {
+                    const target = event.target as HTMLElement;
+
+                    const button = target.closest<HTMLButtonElement>(
+                        "[data-delete-message]",
+                    );
+
+                    if (!button) return;
+
+                    const id = button.dataset.deleteMessage;
+                    if (!id) return;
+
+                    deleteMessage(id);
+                });
+
+                const openDashboard = () => {
+                    gate.classList.add("hidden");
+                    gate.style.display = "none";
+                    dashboard.classList.remove("hidden");
+                    dashboard.style.display = "block";
+                    updateFilterButtonsUI();
+                    renderMessages();
                 };
 
                 unlockForm.addEventListener("submit", async (e) => {
@@ -486,12 +598,8 @@ export const prerender = false;
 
                         if (res.ok) {
                             setGateStatus("Tunggu!, render dashboard", "wait");
-                            updateFilterButtonsUI();
-                            renderMessages();
-                            setTimeout(() => {
-                                gate.classList.add("hidden");
-                                dashboard.classList.remove("hidden");
-                            }, 550);
+                            openDashboard();
+                            unlockBtn.disabled = false;
                             return;
                         }
 
@@ -512,12 +620,14 @@ export const prerender = false;
                     }
                 });
 
-                lockBtn?.addEventListener("click", async () => {
-                    await fetch("/api/unlock-1f", { method: "DELETE" });
-                    passStatus.classList.add("hidden");
+                lockBtn?.addEventListener("click", () => {
+                    passStatus?.classList.add("hidden");
                     passInput.value = "";
                     dashboard.classList.add("hidden");
+                    dashboard.style.display = "none";
                     gate.classList.remove("hidden");
+                    gate.style.display = "";
+                    passInput.focus();
                 });
 
                 filterButtons.forEach((btn) => {
@@ -552,6 +662,64 @@ export const prerender = false;
                     renderMessages();
                 });
             }
+
+            const raw = localStorage.getItem("1f_messages_data");
+            const parsed = JSON.parse(raw || "[]");
+
+            const messages = parsed.map((row, idx) => ({
+                id: String(row?.id ?? `msg-${idx}`),
+                from: String(row?.from ?? row?.sender ?? "Anonim"),
+                to: String(row?.to ?? row?.recipient ?? ""),
+                message: String(row?.message ?? row?.content ?? ""),
+                createdAt: String(row?.createdAt ?? ""),
+            }));
+
+            const activeFilter = "All";
+            const keywordQuery = "";
+
+            const filtered = messages.filter((m) => {
+                const toStr = String(m?.to || "");
+                const fromStr = String(m?.from || "");
+                const msgStr = String(m?.message || "");
+
+                const matchRecipient =
+                    activeFilter === "All" ||
+                    toStr.toLowerCase() === activeFilter.toLowerCase();
+
+                const matchKeyword =
+                    !keywordQuery ||
+                    fromStr.toLowerCase().includes(keywordQuery) ||
+                    toStr.toLowerCase().includes(keywordQuery) ||
+                    msgStr.toLowerCase().includes(keywordQuery);
+
+                return matchRecipient && matchKeyword;
+            });
+
+            console.log({
+                raw,
+                messages,
+                filtered,
+                filteredCount: filtered.length,
+            });
+
+            // 1. Periksa apakah ada ID elemen yang duplikat
+            console.log({
+                gridCount: document.querySelectorAll("#messages-grid").length,
+                counterCount:
+                    document.querySelectorAll("#message-counter").length,
+                emptyCount: document.querySelectorAll("#empty-state").length,
+            });
+
+            // 2. Periksa gambar yang URL-nya bermasalah
+            console.table(
+                [...document.querySelectorAll("#messages-grid img")].map(
+                    (img) => ({
+                        src: img.getAttribute("src"),
+                        currentSrc: img.currentSrc,
+                        complete: img.complete,
+                    }),
+                ),
+            );
 
             initPage();
             document.addEventListener("astro:page-load", initPage);

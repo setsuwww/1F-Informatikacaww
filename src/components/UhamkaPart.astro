@@ -70,8 +70,8 @@ const { imageSrc = ftii, imageAlt = "Arsitektur modern kampus FTII UHAMKA" } =
 
     .uhamka-media-frame {
         position: relative;
-        width: 400px;
-        height: 200px;
+        width: 100vw;
+        height: 100vh;
         max-width: 100vw;
         max-height: 100vh;
         border-radius: 12px;
@@ -291,27 +291,25 @@ const { imageSrc = ftii, imageAlt = "Arsitektur modern kampus FTII UHAMKA" } =
                     1,
                 );
 
-                // Satu sumber scroll progress (0.0 -> 1.0) berdasarkan posisi section
                 const scrolled = clamp(-rect.top, 0, scrollableDistance);
                 const progress = scrolled / scrollableDistance;
 
-                const startW = Math.min(INITIAL_W, viewportW);
-                const startH = Math.min(INITIAL_H, viewportH);
+                // 1. Hitung rasio skala, BUKAN piksel width/height
+                const startScaleX = Math.min(INITIAL_W, viewportW) / viewportW;
+                const startScaleY = Math.min(INITIAL_H, viewportH) / viewportH;
 
-                const currentW = startW + (viewportW - startW) * progress;
-                const currentH = startH + (viewportH - startH) * progress;
+                const currentScaleX =
+                    startScaleX + (1 - startScaleX) * progress;
+                const currentScaleY =
+                    startScaleY + (1 - startScaleY) * progress;
                 const currentRadius = INITIAL_RADIUS * (1 - progress);
-
-                // Rotasi 3D horizontal-axis flip: mulai 0deg -> miring halus -> kembali 0deg saat fullscreen
                 const currentRotateX =
                     Math.sin(progress * Math.PI) * MAX_FLIP_DEG;
 
-                frame.style.width = `${currentW}px`;
-                frame.style.height = `${currentH}px`;
+                // 2. Gunakan transform (GPU-accelerated, 0 layout shift)
+                frame.style.transform = `perspective(1000px) rotateX(${currentRotateX.toFixed(2)}deg) scale(${currentScaleX.toFixed(4)}, ${currentScaleY.toFixed(4)})`;
                 frame.style.borderRadius = `${Math.max(0, currentRadius).toFixed(2)}px`;
-                frame.style.transform = `rotateX(${currentRotateX.toFixed(2)}deg)`;
 
-                // Teks & scrim hanya muncul setelah ukuran mendekati penuh dan rotasi kembali rata (0deg)
                 const shouldReveal =
                     progress >= REVEAL_PROGRESS_THRESHOLD &&
                     Math.abs(currentRotateX) <= SETTLED_ANGLE_THRESHOLD;
