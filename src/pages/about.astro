@@ -76,7 +76,7 @@ const stats = [
 <Layout>
     <Navbar />
     <!-- Top Navigation Bar -->
-    <header class="relative z-10 border-b border-zinc-800/80 bg-[#090909]/85 backdrop-blur-md">
+    <header class="relative z-10 border-b border-zinc-800/80 bg-void/85 backdrop-blur-md">
         <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
             <a
                 href="/"
@@ -84,8 +84,8 @@ const stats = [
             >
                 ← Back to Home
             </a>
-            <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#c8ff00]">
-                <span class="inline-block h-2 w-2 rounded-full bg-[#c8ff00]"></span>
+            <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-neon-green">
+                <span class="inline-block h-2 w-2 rounded-full bg-neon-green"></span>
                 <span>1F // About Dossier</span>
             </div>
         </div>
@@ -117,10 +117,10 @@ const stats = [
                     .
                 </p>
                 <div class="flex flex-wrap gap-3 pt-2 font-mono text-xs uppercase tracking-wider">
-                    <span class="border border-[#c8ff00]/50 bg-[#c8ff00]/10 px-3 py-1.5 text-[#c8ff00]">
+                    <span class="border border-neon-green/50 bg-neon-green/10 px-3 py-1.5 text-neon-green">
                         80% Saham Uhamka*
                     </span>
-                    <span class="border border-[#eab308]/50 bg-[#eab308]/10 px-3 py-1.5 text-[#eab308]">
+                    <span class="border border-neon-yellow/50 bg-neon-yellow/10 px-3 py-1.5 text-neon-yellow">
                         Mapel Pak Zuhri Approved
                     </span>
                     <span class="border border-zinc-700 bg-zinc-900 px-3 py-1.5 text-zinc-300">
@@ -223,7 +223,7 @@ const stats = [
                                 data-filter-btn={category}
                                 class={`rounded border px-3 py-1.5 transition-colors ${
                                     idx === 0
-                                        ? "border-[#c8ff00] bg-[#c8ff00] font-bold text-black"
+                                        ? "border-neon-green bg-neon-green font-bold text-black"
                                         : "border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-600 hover:text-white"
                                 }`}
                             >
@@ -271,7 +271,7 @@ const stats = [
             </div>
             <a
                 href="/"
-                class="inline-flex items-center gap-2 rounded border border-[#c8ff00] bg-[#c8ff00]/10 px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-widest text-[#c8ff00] transition-colors hover:bg-[#c8ff00] hover:text-black"
+                class="inline-flex items-center gap-2 rounded border border-neon-green bg-neon-green/10 px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-widest text-neon-green transition-colors hover:bg-neon-green hover:text-black"
             >
                 Kembali ke Landing Page →
             </a>

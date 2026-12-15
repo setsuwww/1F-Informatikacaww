@@ -33,29 +33,29 @@ const principles = [
 
 <section
     id="about"
-    class="about-section relative mt-20 overflow-hidden bg-[#090909] px-6 py-28 text-white"
+    class="about-section relative mt-20 overflow-hidden bg-void px-6 py-28 text-white"
 >
     <!-- Ambient background -->
     <div
-        class="about-orb pointer-events-none absolute -right-20 top-10 h-64 w-64 rounded-full bg-[#a855f7]/20 blur-3xl"
+        class="about-orb pointer-events-none absolute -right-20 top-10 h-64 w-64 rounded-full bg-neon-violet/20 blur-3xl"
         aria-hidden="true"
     ></div>
 
     <div
-        class="about-orb pointer-events-none absolute -left-16 bottom-10 h-48 w-48 rounded-full bg-[#c8ff00]/10 blur-3xl"
+        class="about-orb pointer-events-none absolute -left-16 bottom-10 h-48 w-48 rounded-full bg-neon-green/10 blur-3xl"
         aria-hidden="true"
     ></div>
 
     <div
-        class="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] bg-[size:28px_28px] opacity-20"
+        class="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] bg-size-[28px_28px] opacity-20"
         aria-hidden="true"
     ></div>
 
     <div class="relative z-10 mx-auto grid max-w-7xl gap-16 lg:grid-cols-[1fr_1.1fr] lg:items-center">
         <!-- Introduction -->
         <div class="about-reveal">
-            <p class="mb-4 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-[#eab308]">
-                <span class="h-px w-8 bg-[#eab308]"></span>
+            <p class="mb-4 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-neon-yellow">
+                <span class="h-px w-8 bg-neon-yellow"></span>
                 About · Who We Are
             </p>
 
@@ -73,7 +73,7 @@ const principles = [
 
             <a
                 href="/about"
-                class="group mt-8 inline-flex items-center gap-3 border-b border-[#a855f7]/50 pb-2 font-mono text-xs uppercase tracking-widest text-[#a855f7] transition-colors hover:border-[#c8ff00] hover:text-[#c8ff00]"
+                class="group mt-8 inline-flex items-center gap-3 border-b border-neon-violet/50 pb-2 font-mono text-xs uppercase tracking-widest text-neon-violet transition-colors hover:border-neon-green hover:text-neon-green"
             >
                 Gas Review
                 <span class="transition-transform duration-300 group-hover:translate-x-2">
@@ -110,7 +110,7 @@ const principles = [
                 {principles.map((item, index) => (
                     <article
                         class:list={[
-                            "principle-card group relative overflow-hidden border border-dashed border-white/15 p-4 transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.03]",
+                            "principle-card group relative overflow-hidden border border-dashed border-white/15 p-4 transition-all duration-300 hover:-translate-y-1 hover:bg-white/3",
                             item.border,
                         ]}
                         style={`--card-delay: ${index * 100}ms`}

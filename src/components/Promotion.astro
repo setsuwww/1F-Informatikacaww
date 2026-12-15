@@ -38,7 +38,7 @@ const stack = [
     class="mx-auto max-w-7xl px-6 py-24 text-white sm:px-8 lg:px-12 lg:py-32"
 >
     <!-- Section Label -->
-    <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-4 font-mono text-[10px] tracking-[0.1em] text-[#808a7b]">
+    <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-4 font-mono text-[10px] tracking-widest text-[#808a7b]">
         <span>04 / THE TOOLKIT</span>
         <span>MY WORKFLOW</span>
     </div>
@@ -46,10 +46,10 @@ const stack = [
     <!-- Section Heading -->
     <div
         data-reveal
-        class="mt-16 flex flex-col justify-between gap-6 opacity-0 translate-y-5 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] lg:mt-[70px] lg:flex-row lg:items-end"
+        class="mt-16 flex flex-col justify-between gap-6 opacity-0 translate-y-5 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] lg:mt-17.5 lg:flex-row lg:items-end"
     >
         <div>
-            <p class="font-mono text-[10px] tracking-[0.1em] text-[#eab308]">
+            <p class="font-mono text-[10px] tracking-widest text-neon-yellow">
                 BUILT WITH
             </p>
 
@@ -71,13 +71,13 @@ const stack = [
         {stack.map((item, index) => (
             <article
                 data-reveal
-                class="group min-h-[185px] border-b border-r border-white/10 p-6 opacity-0 translate-y-5 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#101410] sm:p-7"
+                class="group min-h-46.25 border-b border-r border-white/10 p-6 opacity-0 translate-y-5 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#101410] sm:p-7"
             >
-                <span class="font-mono text-[10px] tracking-[0.1em] text-[#727d6d]">
+                <span class="font-mono text-[10px] tracking-widest text-[#727d6d]">
                     {String(index + 1).padStart(2, "0")}
                 </span>
 
-                <h3 class="mt-7 text-[22px] font-semibold tracking-[-0.05em] transition-colors duration-200 group-hover:text-[#c8ff00]">
+                <h3 class="mt-7 text-[22px] font-semibold tracking-tighter transition-colors duration-200 group-hover:text-neon-green">
                     {item.name}
                 </h3>
 
